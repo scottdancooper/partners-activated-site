@@ -5,7 +5,7 @@ export const site = {
   url: 'https://www.partnersactivated.com',
   tagline: 'Partner marketing and activation',
   // Scott's updated Calendly (16/12/2026): one public event, "Introductory Call", 30 minutes on Google Meet. Used for the partner review.
-  calendly: 'https://calendly.com/scottdanielcooper/introductory-call',
+  calendly: 'https://calendly.com/scott-daniel-cooper/introductory-call',
   linkedin: 'https://www.linkedin.com/in/scottdanielcooper/',
   sdc: 'https://www.scottdanielcooper.io',
   location: 'Melbourne, Australia',
