@@ -3,14 +3,19 @@ import type { Testimonial } from '../data/testimonials';
 const { t } = Astro.props as { t: Testimonial };
 ---
 <figure class="q">
-  <img class="q-logo" src={t.logo} alt={t.company} style={`height:${t.logoH}px`} loading="lazy" />
+  <div class="q-top">
+    <img class="q-logo" src={t.logo} alt={t.company} style={`height:${t.logoH}px`} loading="lazy" />
+    {t.context && <span class="q-tag">{t.context}</span>}
+  </div>
   <blockquote>{t.quote}</blockquote>
   <figcaption><strong>{t.name}</strong>{t.role && <span>{t.role}, {t.company}</span>}</figcaption>
 </figure>
 <style>
   .q { margin: 0; background: var(--white); border-radius: var(--radius-lg); padding: 32px; border-top: 6px solid var(--sun); display: flex; flex-direction: column; gap: 20px; height: 100%; }
-  .q-logo { width: auto; max-width: 160px; filter: grayscale(1) brightness(.35); align-self: flex-start; }
-  .q blockquote { margin: 0; font-size: 1.08rem; line-height: 1.55; flex: 1; }
+  .q-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 38px; }
+  .q-logo { width: auto; max-width: 150px; filter: grayscale(1) brightness(.35); }
+  .q-tag { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); border: 1px solid var(--silver); border-radius: 999px; padding: 3px 10px; background: var(--white); }
+  .q blockquote { margin: 0; font-size: 1.05rem; line-height: 1.55; flex: 1; }
   .q figcaption { font-size: .93rem; color: var(--slate); }
   .q figcaption strong { color: var(--midnight); display: block; }
 </style>

@@ -4,7 +4,7 @@ import NetworkDiagram from '../components/NetworkDiagram.astro';
 import Journey from '../components/Journey.astro';
 import Quote from '../components/Quote.astro';
 import { site, pains, services } from '../data/site';
-import { testimonials } from '../data/testimonials';
+import { testimonials, hsaStats, hsaSource } from '../data/testimonials';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 3);
 ---
@@ -19,7 +19,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
         <p class="lead">It's one of the most common things we hear from founders. Everyone was keen when the agreements were signed, but a few months on your partners still aren't sure what you do, how it fits with what they sell, or how to bring it up with their customers. We help you fix that, so partners can activate their network faster and the revenue shows up on both sides.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact">{site.cta}</a>
-          <a class="btn btn--secondary" href="/partner-scorecard">Score a partner in 3 minutes</a>
+          <a class="btn btn--secondary" href="/how-we-work">See how we work</a>
         </div>
       </div>
       <div class="hero-art"><NetworkDiagram /></div>
@@ -72,11 +72,11 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
 
   <section class="section section--tint">
     <div class="container grid-2 tools">
-      <a class="tool no-hl" href="/partner-scorecard">
-        <span class="eyebrow">Free tool</span>
-        <h3>The 4C partner scorecard</h3>
-        <p>Score any partner on Capacity, Commitment, Capability and Customer Fit, and see straight away whether they're one to back, one to develop or one to keep light. It's the same framework we use with clients.</p>
-        <span class="link">Score a partner</span>
+      <a class="tool no-hl" href="/how-we-work#prioritise">
+        <span class="eyebrow">Know where to focus</span>
+        <h3>Prioritise the partners worth backing</h3>
+        <p>Not every partner deserves the same time and budget. We use a proven framework to work out which partners are most likely to bring in revenue, which ones to develop and which to keep light, so your effort goes where it pays off.</p>
+        <span class="link">How we prioritise partners</span>
       </a>
       <a class="tool no-hl" href="/ai-toolkit">
         <span class="eyebrow">See it working</span>
@@ -91,8 +91,8 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
     <div class="container">
       <span class="eyebrow">What partner leaders are saying</span>
       <h2>From partnership work Scott has led.</h2>
-      <p class="muted intro">These are from partner strategy and partner marketing work Scott led before starting Partners Activated.</p>
-      <div class="grid-2 quotes">
+      <p class="muted intro">Including partner strategy and partner marketing work Scott led at Hockey Stick Advisory.</p>
+      <div class="grid-3 quotes">
         {testimonials.map((t) => <Quote t={t} />)}
       </div>
     </div>
@@ -106,10 +106,20 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
       <div>
         <span class="eyebrow">Who you'll be working with</span>
         <h2>Led by Scott Daniel Cooper.</h2>
-        <p>Scott has spent more than 10 years leading marketing and operations in B2B tech, including VP of Marketing at Go1 through to double unicorn and COO at Drawboard and Versus Merch. Most recently he led partner strategy and partner marketing work for companies like ELMO Software, Innovation Bay and Qbox.</p>
-        <p>Partners Activated brings that work into one focused practice for Australian tech companies who want their partners bringing in real pipeline. You'll be working with Scott directly, alongside a small team.</p>
+        <p>For the past three years Scott has been part of the team scaling Hockey Stick Advisory, where he led marketing operations and built out the partner activation framework, working with companies like ELMO Software, RecordPoint and Qbox.</p>
+        <p>Partners Activated has grown out of that work, and runs in partnership with Hockey Stick Advisory. Before that, Scott spent more than 10 years leading marketing and operations in B2B tech, including VP of Marketing at Go1 through to double unicorn and COO at Drawboard and Versus Merch. You'll be working with Scott directly, alongside a small team.</p>
         <p><a class="link" href="/about">More about us</a> <span class="muted">·</span> <a class="link" href={site.sdc} rel="noopener">Scott's marketing and operations advisory</a></p>
       </div>
+    </div>
+  </section>
+
+  <section class="stats-band" aria-labelledby="stats-h">
+    <div class="container">
+      <span class="eyebrow" id="stats-h">The track record behind it</span>
+      <div class="stats">
+        {hsaStats.map((s) => (<div><span class="n">{s.n}</span><span class="l">{s.l}</span></div>))}
+      </div>
+      <p class="src muted">Figures published by <a href={hsaSource} rel="noopener">Hockey Stick Advisory</a>, from its client engagements.</p>
     </div>
   </section>
 
@@ -171,6 +181,13 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   .intro { margin-top: -8px; }
   .quotes { margin-top: 28px; }
   .quotes :global(.q) { background: var(--ice-tint); }
+  .stats-band { padding: 64px 0 56px; border-bottom: 1px solid var(--silver); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 8px; }
+  .stats div { border-top: 6px solid var(--sun); padding-top: 14px; }
+  .stats .n { display: block; font-family: var(--font-head); font-weight: 800; font-size: clamp(2.2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.02em; }
+  .stats .l { display: block; margin-top: 10px; font-size: .95rem; color: var(--slate); }
+  .src { font-size: .85rem; margin: 24px 0 0; }
+  @media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } }
 
   .founder { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: center; }
   .founder-photo { position: relative; }

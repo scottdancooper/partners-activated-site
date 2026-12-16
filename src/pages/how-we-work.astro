@@ -29,8 +29,28 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
     </div>
   </section>
 
+  <section id="prioritise" class="section section--tint">
+    <div class="container svc-grid">
+      <div>
+        <span class="eyebrow">Know where to focus</span>
+        <h2>Prioritise the partners worth backing.</h2>
+      </div>
+      <div>
+        <p class="label">The problem</p>
+        <p class="problem">You've got a list of partners and they all want your time, but only a few of them are ever going to bring in real revenue.</p>
+        <p class="label">How we fix it</p>
+        <p>We use a proven partner prioritisation framework, built and refined across years of partner programs, to look at how closely each partner's customers match yours and how ready and able they are to sell with you. Every partner ends up in a clear priority band, so you know who gets a joint marketing plan and your team's time, who gets ready-made campaigns, and who to keep light.</p>
+        <ul class="dots">
+          <li>Based on interviews with your partners and your real pipeline data, not gut feel</li>
+          <li>A priority list your partner, sales and marketing teams all work from</li>
+          <li>Reviewed each quarter, so partners can move up as they step up</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   {services.map((s, i) => (
-    <section id={s.id} class:list={['section', { 'section--tint': i % 2 === 0 }]}>
+    <section id={s.id} class:list={['section', { 'section--tint': i % 2 === 1 }]}>
       <div class="container svc-grid">
         <div>
           <span class="eyebrow">{s.step}</span>
@@ -45,7 +65,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
           {s.id === 'review' && (
             <ul class="dots">
               <li>A quick look at your partners, your program and what's happening with partner pipeline today</li>
-              <li>Where your partners sit on the 4C framework, and which ones are worth backing</li>
+              <li>Which of your partners are worth backing, and where to focus first</li>
               <li>The first few things we'd fix, whether you work with us or not</li>
             </ul>
           )}
@@ -69,7 +89,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
           <div class="callout get">
             <p class="eyebrow">What you walk away with</p>
             <ul class="dots">
-              <li>A partner marketing readiness score, and your partners scored on the 4C framework</li>
+              <li>A partner marketing readiness score, and a clear priority list of the partners to back</li>
               <li>A joint offer and story for each partner type</li>
               <li>A partner marketing toolkit, including your first campaign-in-a-box</li>
               <li>The partner marketing AI toolkit, set up on your positioning (<a href="/ai-toolkit">see examples</a>)</li>

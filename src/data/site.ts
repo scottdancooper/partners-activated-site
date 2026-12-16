@@ -14,7 +14,6 @@ export const site = {
 
 export const nav = [
   { href: '/how-we-work', label: 'How we work' },
-  { href: '/partner-scorecard', label: 'Partner scorecard' },
   { href: '/ai-toolkit', label: 'AI toolkit' },
   { href: '/insights', label: 'Insights' },
   { href: '/about', label: 'About' },
@@ -22,7 +21,7 @@ export const nav = [
 
 // The partner problems founders bring to us, shown first on the home page (lead with the pain, Scott 16/12/2026).
 export const pains = [
-  { pain: "We've signed partners, but hardly any of them are sending deals.", fix: 'Work out which partners are worth backing with the 4C scorecard, and put your time where the revenue is.' },
+  { pain: "We've signed partners, but hardly any of them are sending deals.", fix: 'A clear way to prioritise your partners, so your time and budget go to the ones most likely to bring in revenue.' },
   { pain: "Our partners can't explain what we do, or why their customers should care.", fix: 'A joint offer and story that shows how you fit their business, written for their sales team.' },
   { pain: 'Nobody really owns partner marketing.', fix: 'A partner marketing foundation with clear owners, a 90-day plan and a rhythm your team can keep running.' },
   { pain: "Every partner wants collateral, and we're building it one at a time.", fix: 'A partner marketing toolkit, with ready-to-run campaigns partners can send under their own name.' },
@@ -46,7 +45,7 @@ export const services = [
     step: 'Start here',
     name: 'Partner review',
     problem: "Partners aren't delivering what you hoped, and it's hard to tell whether it's the partners, the program or the marketing behind it.",
-    summary: "A 30-minute call where we go through your partner program together, look at your partners through the 4C lens and talk through what we'd fix first.",
+    summary: "A 30-minute call where we go through your partner program together, look at which partners are worth backing and talk through what we'd fix first.",
     length: '30 minutes, no cost',
     href: '/contact',
   },
@@ -72,7 +71,7 @@ export const services = [
 
 // What a foundation sprint covers, week by week.
 export const sprintWeeks = [
-  { w: 'Week 1', title: 'Discovery and partner scoring', text: 'We get to know your product, customers and partners, and score your partners against the 4C framework so we know where to focus.' },
+  { w: 'Week 1', title: 'Discovery and partner scoring', text: 'We get to know your product, customers and partners, and prioritise your partners with our framework so we know where to focus.' },
   { w: 'Week 2', title: 'The joint offer', text: 'We shape the joint offer and story for each partner type, so partners can see how you fit their business and explain it to their customers.' },
   { w: 'Weeks 3 and 4', title: 'The partner marketing toolkit', text: 'We build the toolkit: campaign-in-a-box, talk tracks, one-pagers and email and LinkedIn copy, plus the AI toolkit trained on your positioning.' },
   { w: 'Week 5', title: 'Channels and first campaign', text: 'We map which channels work for your partners (email, LinkedIn, events and roundtables) and get the first campaign out with your focus partners.' },
