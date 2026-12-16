@@ -7,7 +7,8 @@ const order = ['partner-program-red-flags', 'partner-programs-not-delivering-rev
 const posts = (await getCollection('insights')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 ---
 <Base title="Insights | Partners Activated" description="Practical partner marketing advice for Series A and B B2B tech founders and partner leaders, from Scott Daniel Cooper and Partners Activated.">
-  <PageHero eyebrow="Insights" title="Partner marketing, <span class='hl'>from what's worked.</span>" lead="Practical advice on getting partners selling, from years of building and fixing partner programs in B2B tech." />
+  <PageHero eyebrow="Insights" title="Partner marketing, <span class='hl'>from what's worked.</span>" lead="Practical advice on getting partners selling, from years of building and fixing partner programs in B2B tech."
+    photo="/images/events/learning-keynote.jpg" alt="Scott giving a talk to a room of people" pos="50% 40%" />
   <section class="section">
     <div class="container grid-3">
       {posts.map((p) => (

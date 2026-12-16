@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
+import PhotoStrip from '../components/PhotoStrip.astro';
 ---
 <Base title="About | Partners Activated" description="Partners Activated is a partner marketing and activation practice for Series A and B B2B tech in Australia, led by Scott Daniel Cooper.">
   <PageHero eyebrow="About" title="We help partners <span class='hl'>sell together.</span>"
-    lead="Partners Activated is a partner marketing and activation practice for Series A and B B2B tech companies in Australia. We work with founders, partner leaders and marketing teams to turn signed partners into partners who bring in real pipeline." />
+    lead="Partners Activated is a partner marketing and activation practice for Series A and B B2B tech companies in Australia. We work with founders, partner leaders and marketing teams to turn signed partners into partners who bring in real pipeline."
+    photo="/images/events/cost-of-capital.jpg" alt="Scott speaking on stage at The Cost of Capital event" pos="40% 50%" />
 
   <section class="section">
     <div class="container split">
@@ -42,6 +44,20 @@ import { site } from '../data/site';
   </section>
 
   <section class="section">
+    <div class="container">
+      <span class="eyebrow">Out and about</span>
+      <h2>Talks, panels and workshops.</h2>
+      <div style="margin-top: 28px">
+        <PhotoStrip photos={[
+          { src: '/images/events/going-global-panel.jpg', alt: 'Scott on the Going Global startup panel', caption: 'Going Global: four Aussie startups share their stories' },
+          { src: '/images/events/learning-keynote.jpg', alt: 'Scott giving a keynote to a room of people', caption: 'Keynote at a learning and development meetup' },
+          { src: '/images/events/go1-marketing-talk.jpg', alt: 'Scott presenting a talk on marketing', caption: 'Talking marketing as VP of Marketing at Go1' },
+        ]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
     <div class="container">
       <span class="eyebrow">How we work</span>
       <h2>What you can expect from us.</h2>

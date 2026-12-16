@@ -1,11 +1,24 @@
 ---
-const { eyebrow, title, lead } = Astro.props as { eyebrow: string; title: string; lead?: string };
+// Page hero. With a photo, the copy sits left and the photo right on an offset Ice block.
+const { eyebrow, title, lead, photo, alt = '', pos = '50% 30%' } = Astro.props as { eyebrow: string; title: string; lead?: string; photo?: string; alt?: string; pos?: string };
 ---
-<section class="page-hero">
-  <div class="container">
-    <span class="eyebrow">{eyebrow}</span>
-    <h1 set:html={title} />
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
+<section class:list={['page-hero', { 'page-hero--photo': photo }]}>
+  <div class="container ph-grid">
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 set:html={title} />
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {photo && (
+      <div class="ph-photo"><img src={photo} alt={alt} width="900" height="1000" fetchpriority="high" style={`object-position:${pos}`} /></div>
+    )}
   </div>
 </section>
+<style>
+  .page-hero--photo .ph-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+  .ph-photo { position: relative; }
+  .ph-photo::before { content: ''; position: absolute; inset: 24px -18px -18px 24px; background: var(--ice); border-radius: var(--radius-lg); }
+  .ph-photo img { position: relative; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); }
+  @media (max-width: 860px) { .page-hero--photo .ph-grid { grid-template-columns: 1fr; gap: 40px; } .ph-photo { max-width: 520px; } }
+</style>

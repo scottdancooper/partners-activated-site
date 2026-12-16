@@ -1,0 +1,21 @@
+---
+// A row of real photos with short captions, to break up text-heavy pages.
+interface P { src: string; alt: string; caption?: string; pos?: string }
+const { photos } = Astro.props as { photos: P[] };
+---
+<div class="strip" style={`--n:${photos.length}`}>
+  {photos.map((p) => (
+    <figure>
+      <img src={p.src} alt={p.alt} loading="lazy" width="1080" height="810" style={p.pos ? `object-position:${p.pos}` : undefined} />
+      {p.caption && <figcaption>{p.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+<style>
+  .strip { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 20px; }
+  .strip figure { margin: 0; }
+  .strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+  .strip figcaption { margin-top: 10px; font-size: .9rem; color: var(--slate); display: flex; gap: 8px; align-items: baseline; }
+  .strip figcaption::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 1.5px var(--midnight); transform: translateY(-1px); }
+  @media (max-width: 760px) { .strip { grid-template-columns: 1fr; } }
+</style>

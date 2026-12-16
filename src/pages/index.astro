@@ -6,6 +6,7 @@ import Quote from '../components/Quote.astro';
 import { site, pains, services } from '../data/site';
 import { testimonials, hsaStats, hsaSource, frameworkClients } from '../data/testimonials';
 import LogoMarquee from '../components/LogoMarquee.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 3);
 ---
@@ -54,13 +55,26 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
       <h2>Partners sell what they understand and can see working for them.</h2>
       <p class="lead">Most partner programs get stuck because partners are left to work it out on their own. We take them through the whole journey, from understanding how you fit their business through to campaigns they can run in their own name.</p>
       <Journey />
+      <div class="journey-photos">
+        <PhotoStrip photos={[
+          { src: '/images/events/learning-meetup.jpg', alt: 'Scott working through ideas with a group at a meetup', caption: 'Working it through together, the way we run partner workshops' },
+          { src: '/images/events/going-global-panel.jpg', alt: 'Scott speaking on a founder panel', caption: 'On the Going Global founder panel' },
+          { src: '/images/events/cost-of-capital.jpg', alt: 'Scott on stage at The Cost of Capital', caption: 'The Cost of Capital, with Tractor Ventures' },
+        ]} />
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <span class="eyebrow">How we can help</span>
-      <h2>Three ways to work with us, depending on where your program is at.</h2>
+      <div class="help-head">
+        <div>
+          <span class="eyebrow">How we can help</span>
+          <h2>Three ways to work with us, depending on where your program is at.</h2>
+          <p class="muted">Every engagement starts with a conversation about your partners and what you need from them, and you'll be working with Scott from the first call.</p>
+        </div>
+        <img src="/images/scott-seated.jpg" alt="Scott Daniel Cooper" width="1600" height="1067" loading="lazy" />
+      </div>
       <div class="grid-3 services">
         {services.map((s, i) => (
           <article class:list={['card', 'svc', { 'card--sun': i === 1 }]}>
@@ -177,6 +191,12 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   @media (max-width: 640px) { .pains { grid-template-columns: 1fr; } }
 
   .services { margin-top: 32px; }
+  .journey-photos { margin-top: 64px; }
+  .help-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .help-head h2 { margin-bottom: .4em; }
+  .help-head p { margin: 0; max-width: 34em; }
+  .help-head img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-lg); box-shadow: 18px 18px 0 var(--ice); }
+  @media (max-width: 860px) { .help-head { grid-template-columns: 1fr; } }
   .svc { display: flex; flex-direction: column; align-items: flex-start; }
   .svc .step { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin-bottom: 10px; }
   .svc .problem { font-weight: 600; }
