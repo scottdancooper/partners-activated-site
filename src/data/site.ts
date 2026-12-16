@@ -9,12 +9,12 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/scottdanielcooper/',
   sdc: 'https://www.scottdanielcooper.io',
   location: 'Melbourne, Australia',
-  cta: 'Book a partner review',
+  cta: 'Book a partner marketing review',
 };
 
 export const nav = [
   { href: '/how-we-work', label: 'How we work' },
-  { href: '/ai-toolkit', label: 'AI toolkit' },
+  { href: '/ai-toolkit', label: 'AI Toolkit' },
   { href: '/insights', label: 'Insights' },
   { href: '/about', label: 'About' },
 ];
@@ -25,7 +25,7 @@ export const pains = [
   { pain: "Our partners can't explain what we do, or why their customers should care.", fix: 'A joint offer and story that shows how you fit their business, written for their sales team.' },
   { pain: 'Nobody really owns partner marketing.', fix: 'A partner marketing foundation with clear owners, a 90-day plan and a rhythm your team can keep running.' },
   { pain: "Every partner wants collateral, and we're building it one at a time.", fix: 'A partner marketing toolkit, with ready-to-run campaigns partners can send under their own name.' },
-  { pain: "We can't tell the board what partners are actually bringing in.", fix: 'Tracking and attribution, so partner-sourced and partner-influenced pipeline shows up in your numbers.' },
+  { pain: "We can't tell the board what partners are actually bringing in.", fix: 'Regular reporting on partner-sourced and partner-influenced pipeline, so you can show the board what partners are bringing in.' },
   { pain: 'Partners went quiet a few months after launch.', fix: 'An activation plan that keeps them engaged, with joint plans for focus partners and regular campaigns for everyone else.' },
 ];
 
@@ -33,7 +33,7 @@ export const pains = [
 export const journey = [
   { n: '01', title: 'Understand the fit', text: 'Help each partner understand what you do and where it fits in their business and their customers.' },
   { n: '02', title: 'Position the joint offer', text: 'Shape a joint offer and story that partners are proud to take to their customers.' },
-  { n: '03', title: 'Give them the tools', text: 'Partner marketing assets, plus an AI toolkit partners log into to spin up their own campaigns in minutes.' },
+  { n: '03', title: 'Give them the tools', text: 'Partner marketing assets, plus the Partner Marketing AI Toolkit, which partners log into to spin up their own campaigns in minutes.' },
   { n: '04', title: 'Activate the network', text: 'Get partners out there in front of their network faster, and keep the momentum going.' },
 ];
 
@@ -54,7 +54,7 @@ export const services = [
     step: 'Build the foundation',
     name: 'Partner marketing foundation sprint',
     problem: "You've got partners signed, but there's no real partner marketing behind them yet.",
-    summary: 'Two months building the foundations your partners need to sell you, from a review of your partner strategy and the joint offer through to partner marketing assets and the AI toolkit, live with your partners.',
+    summary: 'Two months building the foundations your partners need to sell you, from a review of your partner strategy and the joint offer through to partner marketing assets and the Partner Marketing AI Toolkit, live with your partners.',
     length: '2 months',
     href: '/how-we-work#sprint',
   },
@@ -74,7 +74,7 @@ export const sprintWeeks = [
   { w: 'Weeks 1 and 2', title: 'Partner strategy review', text: "We review your partner strategy, your program and your partners, then prioritise the partners worth backing so we know where to focus." },
   { w: 'Week 3', title: 'The joint offer', text: 'We shape the joint offer and story for each partner type, so partners can see how you fit their business and explain it to their customers.' },
   { w: 'Weeks 4 and 5', title: 'Partner marketing assets', text: 'Talk tracks, one-pagers, co-branded case studies and the core messaging partners need to start conversations.' },
-  { w: 'Week 6', title: 'The AI toolkit goes live', text: 'We set up the AI toolkit on your positioning, give your team and partners their logins and get the first partners creating campaigns.' },
+  { w: 'Week 6', title: 'The AI Toolkit goes live', text: 'We set up the Partner Marketing AI Toolkit on your positioning, give your team and partners their logins and get the first partners creating campaigns.' },
   { w: 'Week 7', title: 'Channels and first campaigns', text: 'We map which channels work for your partners (email, LinkedIn, events and roundtables) and get the first campaigns out with your focus partners.' },
   { w: 'Week 8', title: 'Handover', text: 'You get your partner marketing readiness score, a 90-day plan and a team that knows how to keep it running, with or without us.' },
 ];

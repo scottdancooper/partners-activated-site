@@ -11,7 +11,7 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 3);
 ---
 <Base title="Partners Activated | Partner marketing for B2B tech in Australia"
-  description="Signed the partners, but the deals aren't coming through? Partners Activated helps Series A and B B2B tech companies in Australia get partners selling, with partner marketing foundation sprints, an AI toolkit for partners and ongoing partner activation.">
+  description="Signed the partners, but the deals aren't coming through? Partners Activated helps Series A and B B2B tech companies in Australia get partners selling, with partner marketing foundation sprints, the Partner Marketing AI Toolkit for partners and ongoing partner activation.">
 
   <section class="hero">
     <div class="container hero-grid">
@@ -117,8 +117,8 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
       </a>
       <a class="tool no-hl" href="/ai-toolkit">
         <span class="eyebrow">See it working</span>
-        <h3>The partner marketing AI toolkit</h3>
-        <p>An AI toolkit you give your partners so they can drive revenue. Partners log in and spin up campaigns in minutes, and you see which assets they're using, what's working and what's turning into revenue.</p>
+        <h3>The Partner Marketing AI Toolkit</h3>
+        <p>A live AI tool you give your partners so they can drive revenue. Partners log in, generate campaigns in minutes and copy them straight into their own email or LinkedIn, and you see which partners are creating which campaigns, and for which customer segments.</p>
         <span class="link">See the toolkit</span>
       </a>
     </div>

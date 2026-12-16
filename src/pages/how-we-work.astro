@@ -9,7 +9,7 @@ const faqs = [
   { q: 'We only have a handful of partners. Is it too early?', a: "Usually it's the best time to start. Getting the foundations right with three or four partners is a lot easier than fixing a program with thirty, and it means every new partner you sign gets set up properly from day one." },
   { q: 'Do we need a partner portal or PRM first?', a: "No. Plenty of the programs we work with run on a shared drive and a CRM to start with. If a PRM makes sense down the track we'll help you work out what you need, but we'd rather get partners selling first." },
   { q: 'Who actually does the work?', a: "We do the heavy lifting, working alongside whoever owns partners on your side, whether that's a head of partnerships, marketing or the founder. The goal is for your team to be able to keep it running once we step back." },
-  { q: 'Will partners actually use the toolkit?', a: "That's the whole point of how we build it. Everything is written from the partner's side, for their customers, and the AI toolkit means they can log in and create their own campaigns in a few minutes instead of waiting on your marketing team." },
+  { q: 'Will partners actually use the toolkit?', a: "That's the whole point of how we build it. Everything is written from the partner's side, for their customers, and the Partner Marketing AI Toolkit means they can log in and create their own campaigns in a few minutes instead of waiting on your marketing team." },
   { q: 'What does it cost?', a: "Every program is a bit different, so get in touch and we'll talk you through it. The partner strategy review is the best place to start, and there's no cost for it." },
   { q: 'How is this different from a partner strategy engagement?', a: "We focus on the marketing that gets partners selling. If you need help with the bigger strategy questions, like which partner types to pursue or how to structure commissions, we'll tell you upfront and can point you to the right people." },
 ];
@@ -21,7 +21,7 @@ const photos: Record<string, { src: string; alt: string; caption: string }> = {
 const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title="How we work | Partners Activated"
-  description="How Partners Activated gets partners selling: a partner review, a two-month partner marketing foundation sprint with an AI toolkit, and ongoing partner activation for Series A and B B2B tech."
+  description="How Partners Activated gets partners selling: a partner review, a two-month partner marketing foundation sprint with the Partner Marketing AI Toolkit, and ongoing partner activation for Series A and B B2B tech."
   schema={schema}>
   <PageHero eyebrow="How we work" title="Getting your partners out there <span class='hl'>selling you.</span>"
     lead="Most partners want to sell you, they just don't have the time to work out how. We give them everything they need to do it, and we set your team up to keep it going."
@@ -100,7 +100,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
               <li>A joint offer and story for each partner type</li>
               <li>A review of your partner strategy, and a clear priority list of the partners to back</li>
               <li>Partner marketing assets: talk tracks, one-pagers and co-branded case studies</li>
-              <li>The AI toolkit, live with logins for your team and partners, and full visibility over what's driving revenue (<a href="/ai-toolkit">see how it works</a>)</li>
+              <li>The Partner Marketing AI Toolkit, live with logins for your team and partners, and visibility over which partners are creating which campaigns (included in the sprint, with an ongoing subscription after; <a href="/ai-toolkit">see how it works</a>)</li>
               <li>A channel map and a 90-day plan your team can run</li>
             </ul>
           </div>
