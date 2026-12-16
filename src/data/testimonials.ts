@@ -26,3 +26,15 @@ export const hsaStats = [
   { n: '40%', l: "of Lawpath's total user acquisition targeted through partnership-generated deals" },
 ];
 export const hsaSource = 'https://hockeystickadvisory.com/';
+
+// Logo bar under the home hero (Scott, 16/12/2026): Hockey Stick Advisory clients where the partner framework was used.
+// Logo files copied from the scottdanielcooper-site repo.
+export const frameworkClients = [
+  { name: 'ELMO Software', logo: '/logos/elmo.svg', h: 26 },
+  { name: 'SafetyCulture', logo: '/logos/safetyculture.png', h: 26 },
+  { name: 'RecordPoint', logo: '/logos/recordpoint.png', h: 34 },
+  { name: 'Digital Health CRC', logo: '/logos/dhcrc.png', h: 46 },
+  { name: 'LYRO Robotics', logo: '/logos/lyro.png', h: 34 },
+  { name: 'SprintSuite', logo: '/logos/sprintsuite.png', h: 28 },
+  { name: 'Oho', logo: '/logos/oho.png', h: 32 },
+];

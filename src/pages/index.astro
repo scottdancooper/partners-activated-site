@@ -4,7 +4,8 @@ import NetworkDiagram from '../components/NetworkDiagram.astro';
 import Journey from '../components/Journey.astro';
 import Quote from '../components/Quote.astro';
 import { site, pains, services } from '../data/site';
-import { testimonials, hsaStats, hsaSource } from '../data/testimonials';
+import { testimonials, hsaStats, hsaSource, frameworkClients } from '../data/testimonials';
+import LogoMarquee from '../components/LogoMarquee.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 3);
 ---
@@ -24,6 +25,11 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
       </div>
       <div class="hero-art"><NetworkDiagram /></div>
     </div>
+  </section>
+
+  <section class="clients" aria-labelledby="clients-h">
+    <div class="container"><span class="eyebrow" id="clients-h">Our partner framework, used with clients at Hockey Stick Advisory</span></div>
+    <LogoMarquee items={[...frameworkClients, ...frameworkClients]} label="Clients where our partner framework was used at Hockey Stick Advisory" />
   </section>
 
   <section class="section">
@@ -157,6 +163,8 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04; margin-bottom: 24px; }
   .hero .lead { font-size: 1.15rem; }
   .hero-art { display: flex; justify-content: center; }
+  .clients { background: var(--white); padding: 36px 0 24px; border-bottom: 1px solid var(--silver); }
+  .clients .eyebrow { margin-bottom: 4px; }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 440px; } }
 
   .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }

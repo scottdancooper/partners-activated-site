@@ -1,0 +1,46 @@
+---
+// Scrolling logo banner. Items without a logo file show as a wordmark.
+interface Item { name: string; logo?: string; mark?: boolean; h?: number }
+const { items, label } = Astro.props as { items: Item[]; label: string };
+---
+<div class="marquee" role="region" aria-label={label}>
+  <div class="marquee-track">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+        {items.map((c) => (
+          <li>
+            {c.logo ? (
+              <span class={c.mark ? 'logo logo--mark' : 'logo'}>
+                <img src={c.logo} alt={c.mark || copy === 1 ? '' : c.name} style={c.h ? `height:${c.h}px` : undefined} />
+                {c.mark && <span class="wordmark">{c.name}</span>}
+              </span>
+            ) : (
+              <span class="wordmark">{c.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+<style>
+  .marquee { overflow: hidden; margin-top: 12px; padding: 12px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 3%, #000 92%, transparent); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee ul { list-style: none; margin: 0; padding: 0 28px 0 28px; display: flex; align-items: center; gap: 56px; }
+  .marquee li { flex: none; display: flex; align-items: center; height: 48px; }
+  .marquee .logo { display: flex; align-items: center; gap: 10px; }
+  .marquee .logo img { height: 32px; width: auto; filter: grayscale(1) brightness(.4); opacity: .8; mix-blend-mode: multiply; transition: opacity .2s, filter .2s; }
+  .marquee .logo:hover img { filter: none; opacity: 1; }
+  .marquee .logo--mark img { height: 28px; }
+  .marquee .wordmark { font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--slate); white-space: nowrap; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+    .marquee-track { animation: none; width: auto; }
+    .marquee-track ul[aria-hidden] { display: none; }
+    .marquee ul { flex-wrap: wrap; gap: 16px 40px; padding: 0 24px; }
+  }
+</style>
