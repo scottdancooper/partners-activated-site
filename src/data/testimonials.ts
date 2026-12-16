@@ -20,7 +20,7 @@ export const testimonials: Testimonial[] = [
 
 // Published on hockeystickadvisory.com (checked 16/12/2026). Results from Hockey Stick Advisory engagements, not all led by Scott personally.
 export const hsaStats = [
-  { n: '3 years', l: 'helping scale Hockey Stick Advisory and building its partner activation work' },
+  { n: '2023–26', l: 'on the leadership team scaling Hockey Stick Advisory and building its partner activation framework' },
   { n: '75+', l: 'companies Hockey Stick Advisory has worked with, from startups to international enterprise' },
   { n: '60–65%', l: 'partner-led lead conversion at PencilPay, where partnerships became the #1 acquisition channel' },
   { n: '40%', l: "of Lawpath's total user acquisition targeted through partnership-generated deals" },
