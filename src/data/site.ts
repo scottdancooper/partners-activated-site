@@ -4,8 +4,8 @@ export const site = {
   name: 'Partners Activated',
   url: 'https://www.partnersactivated.com',
   tagline: 'Partner marketing and activation',
-  // TODO (Scott): a separate "Partner review" event type on Calendly, if wanted. Uses Scott's booking page for now.
-  calendly: 'https://calendly.com/scottdanielcooper',
+  // Scott's updated Calendly (16/12/2026): one public event, "Introductory Call", 30 minutes on Google Meet. Used for the partner review.
+  calendly: 'https://calendly.com/scottdanielcooper/introductory-call',
   linkedin: 'https://www.linkedin.com/in/scottdanielcooper/',
   sdc: 'https://www.scottdanielcooper.io',
   location: 'Melbourne, Australia',
