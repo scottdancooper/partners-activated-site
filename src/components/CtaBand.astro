@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+---
+<section class="section section--ice cta" aria-labelledby="cta-h">
+  <div class="container cta-row">
+    <div>
+      <span class="eyebrow">Partner review</span>
+      <h2 id="cta-h">Let's take a look at your partners.</h2>
+      <p class="lead">Book a 30-minute partner review and we'll go through your program together, where the gaps are and what we'd fix first. If we're not the right fit for where you're at, we'll be upfront about it and point you somewhere that is.</p>
+    </div>
+    <a class="btn btn--primary" href="/contact">{site.cta}</a>
+  </div>
+</section>
+<style>
+  .cta-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .cta-row .lead { margin: 0; }
+  .cta .eyebrow { color: var(--midnight); }
+</style>

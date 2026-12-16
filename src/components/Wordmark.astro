@@ -1,0 +1,17 @@
+---
+// Text wordmark until Lydia's logo is final: the connected pair plus the name in Archivo ExtraBold.
+const { dark = false } = Astro.props as { dark?: boolean };
+---
+<span class:list={['wm', { 'wm--dark': dark }]}>
+  <svg class="wm-mark" viewBox="0 0 40 20" width="40" height="20" aria-hidden="true">
+    <line x1="7" y1="10" x2="31" y2="10" stroke="currentColor" stroke-width="2.5" />
+    <circle cx="7" cy="10" r="6" fill="currentColor" />
+    <circle cx="32" cy="10" r="6.5" fill="#F6D046" />
+  </svg>
+  <span class="wm-name">Partners Activated</span>
+</span>
+<style>
+  .wm { display: inline-flex; align-items: center; gap: 10px; color: var(--midnight); }
+  .wm--dark { color: #fff; }
+  .wm-name { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1; }
+</style>

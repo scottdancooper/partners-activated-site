@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+// Order: the posts most useful to a founder with a stalled program first.
+const order = ['partner-program-red-flags', 'partner-programs-not-delivering-revenue', 'unlocking-partnerships-with-partner-marketing', 'partner-marketing-misconceptions', 'partnerships-that-drive-growth', 'partnerships-as-a-growth-move'];
+const posts = (await getCollection('insights')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+---
+<Base title="Insights | Partners Activated" description="Practical partner marketing advice for Series A and B B2B tech founders and partner leaders, from Scott Daniel Cooper and Partners Activated.">
+  <PageHero eyebrow="Insights" title="Partner marketing, <span class='hl'>from what's worked.</span>" lead="Practical advice on getting partners selling, from years of building and fixing partner programs in B2B tech." />
+  <section class="section">
+    <div class="container grid-3">
+      {posts.map((p) => (
+        <a class="post no-hl" href={`/insights/${p.id}`}>
+          <img src={p.data.cover} alt="" width="1200" height="675" loading="lazy" />
+          <span class="eyebrow">Partner marketing</span>
+          <h2>{p.data.title}</h2>
+          <p class="muted">{p.data.excerpt}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .grid-3 { row-gap: 48px; }
+  .post { text-decoration: none; display: flex; flex-direction: column; }
+  .post img { border-radius: var(--radius-lg); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; margin-bottom: 18px; }
+  .post .eyebrow { margin-bottom: 8px; }
+  .post h2 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.01em; }
+  .post:hover h2 { text-decoration: underline; text-decoration-color: var(--steel); text-decoration-thickness: 2px; }
+  .post p { margin: 0; font-size: .95rem; }
+</style>

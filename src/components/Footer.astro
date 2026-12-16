@@ -1,0 +1,41 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <Wordmark dark />
+      <p class="muted">Partner marketing and activation for Series A and B B2B tech companies in Australia.</p>
+      <p class="muted">{site.location}</p>
+    </div>
+    <ul>
+      <li><a href="/how-we-work">How we work</a></li>
+      <li><a href="/partner-scorecard">Partner scorecard</a></li>
+      <li><a href="/ai-toolkit">AI toolkit</a></li>
+      <li><a href="/insights">Insights</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <ul>
+      <li><a href={site.sdc} rel="noopener">Scott Daniel Cooper</a><span class="muted small-note">Marketing and operations advisory, our sister brand</span></li>
+      <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+    </ul>
+  </div>
+  <div class="container small muted">© {year} Partners Activated</div>
+</footer>
+<style>
+  .site-footer { background: var(--midnight); color: #fff; padding: 64px 0 32px; font-size: .95rem; }
+  .site-footer .muted { color: var(--on-dark-muted); }
+  .site-footer a { text-decoration-color: var(--sun); }
+  .site-footer a:hover { background: none; text-decoration-thickness: 3px; }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1.3fr; gap: 32px; }
+  .cols > div p:first-of-type { margin-top: 18px; max-width: 30em; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+  ul a { text-decoration: none; }
+  .small-note { display: block; font-size: .85rem; }
+  .small { margin-top: 40px; font-size: .85rem; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div { grid-column: 1 / -1; } }
+</style>

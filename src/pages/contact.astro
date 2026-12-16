@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+const topics = [
+  { value: 'review', label: 'A partner review' },
+  { value: 'sprint', label: 'A partner marketing foundation sprint' },
+  { value: 'activation', label: 'Ongoing partner activation' },
+  { value: 'toolkit', label: 'The AI toolkit' },
+  { value: 'research', label: 'The partner marketing research' },
+  { value: 'other', label: 'Something else' },
+];
+---
+<Base title="Book a partner review | Partners Activated" description="Book a 30-minute partner review with Partners Activated, or send us a message about your partner program." cta={false}>
+  <PageHero eyebrow="Contact" title="Let's take a look at <span class='hl'>your partners.</span>" lead="The easiest way to start is a 30-minute partner review. We'll go through your program together and talk through what we'd fix first. If you'd rather send a message, we'll get back to you within one business day." />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <h2>Book a partner review</h2>
+        <div class="calendly-inline-widget" data-url={`${site.calendly}?hide_gdpr_banner=1&background_color=ffffff&text_color=0f1e33&primary_color=2f5b85`} style="min-width:280px;height:700px;"></div>
+        <script is:inline type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        <noscript><p><a href={site.calendly}>Open the booking page</a></p></noscript>
+      </div>
+      <div>
+        <div class="me"><img src="/images/scott-contact.jpg" alt="Scott Daniel Cooper" width="800" height="880" loading="lazy" /><p><strong>You'll be talking with Scott.</strong><br/>No sales team, just a real conversation about your partners and where you're at.</p></div>
+        <h2>Send a message</h2>
+        <form id="contact-form" class="card form" method="post" action="/api/contact" novalidate>
+          <label>Name<input name="name" autocomplete="name" required maxlength="120" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          <label>Company<input name="company" autocomplete="organization" maxlength="200" /></label>
+          <label>What are you interested in?
+            <select name="topic" id="topic">{topics.map((t) => <option value={t.value}>{t.label}</option>)}</select>
+          </label>
+          <label>Message<textarea name="message" rows="6" required maxlength="5000" placeholder="A bit about your partners and what's going on"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+          <button class="btn btn--primary" type="submit">Send message</button>
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="callout" style="margin-top: 24px"><strong>Pricing.</strong> Every partner program is a little different, so ask about pricing when you get in touch and we'll talk you through it.</div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const topic = params.get('topic');
+  const select = document.getElementById('topic') as HTMLSelectElement | null;
+  if (topic && select && [...select.options].some((o) => o.value === topic)) select.value = topic;
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  if (params.get('sent') && status) status.textContent = "Thanks for reaching out! We'll be in touch within one business day.";
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const btn = form.querySelector('button') as HTMLButtonElement;
+    btn.disabled = true;
+    if (status) status.textContent = 'Sending...';
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      if (status) status.textContent = "Thanks for reaching out! We'll be in touch within one business day.";
+    } catch {
+      if (status) status.textContent = "Sorry, that didn't go through. Please try again, or book a partner review instead.";
+    } finally { btn.disabled = false; }
+  });
+</script>
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+  .form { display: grid; gap: 18px; }
+  .form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
+  .form input, .form select, .form textarea { font: inherit; padding: 12px 14px; border: 1px solid var(--silver); border-radius: var(--radius); background: var(--white); color: var(--midnight); }
+  .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--midnight); border-color: transparent; }
+  .form button { justify-self: start; }
+  .hp { position: absolute; left: -9999px; }
+  .me { display: flex; gap: 16px; align-items: center; margin-bottom: 32px; }
+  .me img { width: 88px; height: 88px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--sun); }
+  .me p { margin: 0; }
+  .status { margin: 0; font-weight: 500; }
+</style>

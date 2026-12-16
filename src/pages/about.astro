@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+<Base title="About | Partners Activated" description="Partners Activated is a partner marketing and activation practice for Series A and B B2B tech in Australia, led by Scott Daniel Cooper.">
+  <PageHero eyebrow="About" title="We help partners <span class='hl'>sell together.</span>"
+    lead="Partners Activated is a partner marketing and activation practice for Series A and B B2B tech companies in Australia. We work with founders, partner leaders and marketing teams to turn signed partners into partners who bring in real pipeline." />
+
+  <section class="section">
+    <div class="container split">
+      <div class="photo">
+        <img src="/images/scott-smile.jpg" alt="Scott Daniel Cooper" width="900" height="1133" loading="lazy" />
+      </div>
+      <div>
+        <span class="eyebrow">Why we started</span>
+        <h2>Partners kept stalling for the same reasons.</h2>
+        <p>After years of building and fixing partner programs, the same thing kept coming up. Companies would put a lot of work into signing partners, and then leave them to work out the marketing on their own. The partners were keen, but they didn't have the time, the story or the tools to take it to their customers, so the deals never really came.</p>
+        <p>Partners Activated is built to fix that part. We help partners understand what you do and how it fits their business, shape the joint offer, and give them a toolkit (including an AI toolkit) so they can get out there and activate their network faster. When it works, the revenue shows up on both sides.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split split--rev">
+      <div>
+        <span class="eyebrow">Founder</span>
+        <h2>Scott Daniel Cooper</h2>
+        <p>Scott has spent more than 10 years leading marketing and operations in B2B tech. He was Go1's first marketing hire and first US employee, then VP of Marketing on the executive team for more than four years as Go1 grew into a double unicorn. He's also been COO at Drawboard and Versus Merch.</p>
+        <p>Most recently Scott led partner strategy and partner marketing work for B2B companies including ELMO Software, Innovation Bay and Qbox, from partner recruitment and enablement through to co-marketing and campaigns partners could run themselves.</p>
+        <p>Scott also runs <a href={site.sdc} rel="noopener">Scott Daniel Cooper</a>, our sister brand for marketing and operations advisory. Both sit under SC Ventures.</p>
+        <p><a class="link" href={site.linkedin} rel="noopener">Connect with Scott on LinkedIn</a></p>
+      </div>
+      <ul class="facts">
+        <li><span class="n">10+</span><span>years leading marketing and operations in B2B tech</span></li>
+        <li><span class="n">4+</span><span>years on Go1's executive team, through to double unicorn</span></li>
+        <li><span class="n">2×</span><span>COO roles, at Drawboard and Versus Merch</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">How we work</span>
+      <h2>What you can expect from us.</h2>
+      <div class="grid-3" style="margin-top: 28px">
+        <div class="card"><h3>Revenue first</h3><p class="muted">Everything we build ties back to partner-sourced pipeline, and we track it, so you can see what's working and what isn't.</p></div>
+        <div class="card"><h3>Built from the partner's side</h3><p class="muted">Partners share what makes them look good to their customers, so that's how we write. Your brand comes through, and theirs leads.</p></div>
+        <div class="card"><h3>Working tools, handed over</h3><p class="muted">You get a toolkit your team and partners use every week, and we make sure your team can keep it running once we step back.</p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; }
+  .split--rev { grid-template-columns: 1.4fr 1fr; }
+  @media (max-width: 860px) { .split, .split--rev { grid-template-columns: 1fr; } }
+  .photo { position: relative; max-width: 420px; }
+  .photo::before { content: ''; position: absolute; inset: 28px 28px -20px -20px; background: var(--ice); border-radius: var(--radius-lg); }
+  .photo img { position: relative; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; width: 100%; }
+  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .facts li { border-top: 6px solid var(--sun); padding-top: 14px; }
+  .facts .n { display: block; font-family: var(--font-head); font-weight: 800; font-size: 3.2rem; line-height: 1; letter-spacing: -0.02em; }
+  .facts span:last-child { color: var(--slate); }
+</style>

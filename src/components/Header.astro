@@ -1,0 +1,39 @@
+---
+import Wordmark from './Wordmark.astro';
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="home no-hl" aria-label="Partners Activated, home"><Wordmark /></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu" />
+    <label for="nav-toggle" class="burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--primary" href="/contact">{site.cta}</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { background: var(--white); border-bottom: 1px solid var(--silver); position: sticky; top: 0; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+  .home { text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; font-weight: 500; font-size: .96rem; }
+  nav ul a[aria-current='page'] { box-shadow: inset 0 -3px 0 var(--sun); }
+  nav .btn { min-height: 42px; padding: .55em 1.05em; font-size: .93rem; }
+  .nav-toggle, .burger { display: none; }
+  @media (max-width: 1020px) {
+    .burger { display: grid; gap: 5px; cursor: pointer; padding: 8px; }
+    .burger span { width: 24px; height: 2px; background: var(--midnight); display: block; }
+    nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--white); flex-direction: column;
+      align-items: flex-start; padding: 24px; border-bottom: 1px solid var(--silver); }
+    nav ul { flex-direction: column; gap: 16px; }
+    .nav-toggle:checked ~ nav { display: flex; }
+  }
+</style>

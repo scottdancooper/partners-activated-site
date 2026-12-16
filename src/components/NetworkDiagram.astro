@@ -1,0 +1,37 @@
+---
+// Signature connection diagram: your company, your partners and their customers.
+// One active partner (Sunshine) lighting up its network. Flat colours, Midnight lines.
+const partners = [
+  { x: 330, y: 92, active: false },
+  { x: 352, y: 228, active: true },
+  { x: 322, y: 362, active: false },
+];
+const fan = (px: number, py: number) => [-46, -16, 14, 44].map((dy, i) => ({ x: 468 + (i % 2) * 22, y: py + dy }));
+---
+<svg class="net" viewBox="0 0 540 460" role="img" aria-labelledby="net-t">
+  <title id="net-t">Diagram: your company connected to three partners, with one activated partner reaching its own customers</title>
+  <!-- zones -->
+  <circle cx="120" cy="228" r="92" fill="#BFD6EA" opacity=".55" />
+  <rect x="424" y="32" width="100" height="400" rx="50" fill="#BFD6EA" opacity=".55" />
+  <!-- links: you to partners -->
+  {partners.map((p) => <line x1="120" y1="228" x2={p.x} y2={p.y} stroke="#0F1E33" stroke-width={p.active ? 3 : 2} opacity={p.active ? 1 : .45} />)}
+  <!-- links: partners to their customers -->
+  {partners.map((p) => fan(p.x, p.y).map((c) => (
+    <line x1={p.x} y1={p.y} x2={c.x} y2={c.y} stroke="#0F1E33" stroke-width={p.active ? 2.5 : 1.5} opacity={p.active ? 1 : .3} />
+  )))}
+  {partners.map((p) => fan(p.x, p.y).map((c) => (
+    <circle cx={c.x} cy={c.y} r={p.active ? 9 : 7} fill={p.active ? '#0F1E33' : '#fff'} stroke="#0F1E33" stroke-width="2" opacity={p.active ? 1 : .45} />
+  )))}
+  <!-- partners -->
+  {partners.map((p) => p.active
+    ? <circle cx={p.x} cy={p.y} r="27" fill="#F6D046" stroke="#0F1E33" stroke-width="3" />
+    : <circle cx={p.x} cy={p.y} r="20" fill="#fff" stroke="#0F1E33" stroke-width="2.5" opacity=".6" />)}
+  <!-- you -->
+  <circle cx="120" cy="228" r="40" fill="#0F1E33" />
+  <text x="120" y="233" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#fff">You</text>
+  <text x="352" y="285" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="14" fill="#0F1E33">Partner</text>
+  <text x="474" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#2F5B85">THEIR CUSTOMERS</text>
+</svg>
+<style>
+  .net { width: 100%; height: auto; max-width: 560px; }
+</style>

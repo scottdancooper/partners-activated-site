@@ -1,0 +1,16 @@
+---
+import type { Testimonial } from '../data/testimonials';
+const { t } = Astro.props as { t: Testimonial };
+---
+<figure class="q">
+  <img class="q-logo" src={t.logo} alt={t.company} style={`height:${t.logoH}px`} loading="lazy" />
+  <blockquote>{t.quote}</blockquote>
+  <figcaption><strong>{t.name}</strong>{t.role && <span>{t.role}, {t.company}</span>}</figcaption>
+</figure>
+<style>
+  .q { margin: 0; background: var(--white); border-radius: var(--radius-lg); padding: 32px; border-top: 6px solid var(--sun); display: flex; flex-direction: column; gap: 20px; height: 100%; }
+  .q-logo { width: auto; max-width: 160px; filter: grayscale(1) brightness(.35); align-self: flex-start; }
+  .q blockquote { margin: 0; font-size: 1.08rem; line-height: 1.55; flex: 1; }
+  .q figcaption { font-size: .93rem; color: var(--slate); }
+  .q figcaption strong { color: var(--midnight); display: block; }
+</style>

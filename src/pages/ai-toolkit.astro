@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+// A demo of the partner marketing AI toolkit, using a made-up vendor and made-up partners.
+// Outputs are pre-written examples of what the toolkit produces, so the page works without calling a model.
+const partners = [
+  { id: 'acc', label: 'Accounting firm', name: 'Harbour Accounting', who: 'small business clients', pain: 'end-of-month payroll headaches', person: 'Priya', role: 'Partner, Harbour Accounting' },
+  { id: 'msp', label: 'IT services provider', name: 'Brightline IT', who: 'growing businesses', pain: 'messy HR and payroll systems that don’t talk to each other', person: 'Tom', role: 'Director, Brightline IT' },
+  { id: 'hr', label: 'HR consultancy', name: 'People First Advisory', who: 'clients with 20 to 200 staff', pain: 'compliance risk and payroll errors every time an award changes', person: 'Mel', role: 'Principal, People First Advisory' },
+];
+const assets = [
+  { id: 'li', label: 'LinkedIn post' },
+  { id: 'email', label: 'Customer email' },
+  { id: 'talk', label: 'Talk track' },
+];
+---
+<Base title="Partner marketing AI toolkit | Partners Activated"
+  description="See how the Partners Activated AI toolkit turns your positioning into partner-ready LinkedIn posts, customer emails and talk tracks in each partner's own voice, in minutes."
+  >
+  <PageHero eyebrow="Partner marketing AI toolkit" title="Partner marketing your partners can make <span class='hl'>in minutes.</span>"
+    lead="Every partner wants marketing that sounds like them and speaks to their customers, and nobody has time to write it one partner at a time. The AI toolkit is set up on your positioning and joint offer, so partners can create their own co-branded marketing in a few minutes and it still sounds like you." />
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Try it</span>
+      <h2>Pick a partner and an asset.</h2>
+      <p class="muted">This example uses a made-up payroll software company, Northwind Payroll, and three made-up partners. With clients, the toolkit is set up on your real positioning, customers and partners.</p>
+
+      <div class="demo">
+        <div class="controls">
+          <fieldset>
+            <legend>Partner</legend>
+            {partners.map((p, i) => (<label class="chip"><input type="radio" name="partner" value={p.id} checked={i === 0} /><span>{p.label}</span></label>))}
+          </fieldset>
+          <fieldset>
+            <legend>Asset</legend>
+            {assets.map((a, i) => (<label class="chip"><input type="radio" name="asset" value={a.id} checked={i === 0} /><span>{a.label}</span></label>))}
+          </fieldset>
+          <div class="inputs">
+            <p class="label">What the toolkit already knows</p>
+            <ul>
+              <li>Northwind's positioning and joint offer</li>
+              <li>The partner's customers and their voice</li>
+              <li>Your brand rules and approved claims</li>
+            </ul>
+          </div>
+        </div>
+        <div class="output">
+          <div class="out-head"><span class="pair"><i></i></span><span id="out-title">LinkedIn post</span><span class="tag" id="out-partner">Harbour Accounting</span></div>
+          <div id="out" class="out-body"></div>
+          <p class="note">Example output. Partners review and edit before anything goes out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">What's in the toolkit</span>
+      <h2>Set up for your program in the foundation sprint.</h2>
+      <div class="grid-3" style="margin-top: 28px">
+        <div class="card"><h3>Trained on your positioning</h3><p class="muted">We load in your joint offer, customer stories, approved claims and brand rules, so everything it writes is on message from the start.</p></div>
+        <div class="card"><h3>In each partner's voice</h3><p class="muted">Partners add a few details about their business and customers, and the toolkit writes from their side, for their audience.</p></div>
+        <div class="card"><h3>Ready-made assets</h3><p class="muted">LinkedIn posts, customer emails, event invites, one-pagers and talk tracks, each with a simple prompt partners can reuse.</p></div>
+        <div class="card"><h3>Works with what you have</h3><p class="muted">It runs on the AI tools your team and partners already use, with prompts and guides in a shared space, so there's nothing new to buy.</p></div>
+        <div class="card"><h3>Tracked</h3><p class="muted">Links are tagged so you can see which partners are sharing, what's landing and what turns into pipeline.</p></div>
+        <div class="card"><h3>Kept up to date</h3><p class="muted">When your product or positioning changes, we update the toolkit once and every partner gets the new version.</p></div>
+      </div>
+      <div class="btn-row"><a class="btn btn--primary" href="/contact">{site.cta}</a><a class="btn btn--secondary" href="/how-we-work#sprint">How the sprint works</a></div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ partners }}>
+  const T = {
+    li: (p) => `We see it all the time with our ${p.who}: ${p.pain}.\n\nThat's why we've teamed up with Northwind Payroll. It runs pay, super and leave in one place, and it plugs straight into the systems our clients already use, so there's a lot less double handling at the end of each month.\n\nWe've already helped a few clients make the switch, and the feedback has been great. If payroll is taking up more of your week than it should, send me a message and we can have a quick chat about whether it's a fit.\n\n#payroll #smallbusiness`,
+    email: (p) => `Subject: A quicker way to handle payroll\n\nHi [first name],\n\nHope you're having a good week. I wanted to flag something that's been helping a lot of our ${p.who} lately.\n\nWe've partnered with Northwind Payroll to help with ${p.pain}. It brings pay, super and leave into one place and connects to the tools you already use, so month end is a lot simpler.\n\nIf it sounds useful, I'm happy to set up a quick 20-minute walkthrough with the Northwind team, and I'll join too so we can look at how it would fit with your setup.\n\nLet me know what you think.\n\n${p.person}\n${p.role}`,
+    talk: (p) => `When to bring it up\nWhen a client mentions ${p.pain}, or they're growing past a few staff.\n\nWhat to say\n"A lot of our ${p.who} have been in the same spot. We've partnered with Northwind Payroll because it puts pay, super and leave in one place and connects to what you already use. Would it help if I set up a quick look?"\n\nIf they ask about cost\n"It depends on headcount, so the easiest thing is a short call with Northwind and they'll give you an exact number."\n\nNext step\nBook a 20-minute walkthrough and log the referral in the partner portal so it's tracked.`,
+  };
+  const out = document.getElementById('out');
+  const title = document.getElementById('out-title');
+  const tag = document.getElementById('out-partner');
+  const labels = { li: 'LinkedIn post', email: 'Customer email', talk: 'Talk track' };
+  function draw() {
+    const pid = document.querySelector('input[name="partner"]:checked').value;
+    const aid = document.querySelector('input[name="asset"]:checked').value;
+    const p = partners.find((x) => x.id === pid);
+    title.textContent = labels[aid];
+    tag.textContent = p.name;
+    out.textContent = T[aid](p);
+  }
+  document.querySelectorAll('.controls input').forEach((i) => i.addEventListener('change', draw));
+  draw();
+</script>
+
+<style>
+  .demo { display: grid; grid-template-columns: 320px 1fr; gap: 32px; margin-top: 32px; align-items: start; }
+  @media (max-width: 860px) { .demo { grid-template-columns: 1fr; } }
+  .controls { display: grid; gap: 24px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  legend { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin-bottom: 10px; padding: 0; }
+  .chip { cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-block; padding: 8px 14px; border: 1.5px solid var(--silver); border-radius: 999px; font-weight: 500; font-size: .95rem; background: var(--white); }
+  .chip input:checked + span { border-color: var(--midnight); background: var(--sun); }
+  .chip input:focus-visible + span { outline: 2px solid var(--midnight); outline-offset: 2px; }
+  .inputs { background: var(--ice-tint); border-radius: var(--radius-lg); padding: 20px 24px; }
+  .inputs .label { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin-bottom: 8px; }
+  .inputs ul { margin: 0; padding-left: 18px; font-size: .95rem; }
+  .output { background: var(--white); border: 1px solid var(--silver); border-radius: var(--radius-lg); padding: 28px 32px; border-top: 6px solid var(--sun); }
+  .out-head { display: flex; align-items: center; gap: 12px; font-weight: 600; margin-bottom: 16px; flex-wrap: wrap; }
+  .out-head .tag { margin-left: auto; }
+  .out-body { white-space: pre-wrap; font-size: 1rem; line-height: 1.65; min-height: 320px; }
+  .note { margin: 16px 0 0; font-size: .85rem; color: var(--slate); }
+</style>

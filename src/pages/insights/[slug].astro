@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('insights');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, others: all.filter((e) => e.id !== entry.id).slice(0, 3) } }));
+}
+const { entry, others } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data.date;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: entry.data.title, datePublished: d.toISOString().slice(0, 10),
+  author: { '@type': 'Person', '@id': 'https://www.scottdanielcooper.io/#scott', name: 'Scott Daniel Cooper' },
+  publisher: { '@id': `${site.url}/#business` }, description: entry.data.excerpt,
+  ...(entry.data.cover ? { image: new URL(entry.data.cover, site.url).toString() } : {}),
+}];
+---
+<Base title={`${entry.data.title} | Partners Activated`} description={entry.data.excerpt} schema={schema}>
+  <article class="section article">
+    <div class="container narrow">
+      <a class="back" href="/insights">← Insights</a>
+      <span class="eyebrow">Partner marketing</span>
+      <h1>{entry.data.title}</h1>
+      <div class="by">
+        <img src="/images/scott-contact.jpg" alt="" width="56" height="56" />
+        <span><strong>Scott Daniel Cooper</strong><br /><span class="muted">Founder, Partners Activated</span></span>
+      </div>
+      <div class="body"><Content /></div>
+      <div class="callout end">
+        <p><strong>Partners not bringing in the deals you hoped?</strong> Score a partner in three minutes with our <a href="/partner-scorecard">4C partner scorecard</a>, or <a href="/contact">book a partner review</a> and we'll go through your program together.</p>
+      </div>
+    </div>
+  </article>
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Keep reading</span>
+      <div class="grid-3">
+        {others.map((p) => (
+          <a class="post no-hl" href={`/insights/${p.id}`}>
+            <img src={p.data.cover} alt="" width="1200" height="675" loading="lazy" />
+            <h3>{p.data.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .narrow { max-width: 760px; }
+  .article h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: .2em 0 .7em; }
+  .back { display: block; width: fit-content; margin-bottom: 24px; font-weight: 600; text-decoration: none; color: var(--steel); }
+  .by { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; font-size: .95rem; line-height: 1.4; }
+  .by img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; }
+  .body { font-size: 1.08rem; line-height: 1.75; }
+  .body :global(h2) { font-size: 1.6rem; margin-top: 1.6em; }
+  .body :global(h3) { margin-top: 1.4em; }
+  .body :global(blockquote) { margin: 1.5em 0; padding-left: 20px; border-left: 3px solid var(--sun); }
+  .end { margin-top: 48px; }
+  .end p { margin: 0; }
+  .post { text-decoration: none; display: flex; flex-direction: column; gap: 14px; }
+  .post img { border-radius: var(--radius-lg); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .post h3 { font-size: 1.15rem; }
+</style>
