@@ -33,19 +33,19 @@ export const pains = [
 export const journey = [
   { n: '01', title: 'Understand the fit', text: 'Help each partner understand what you do and where it fits in their business and their customers.' },
   { n: '02', title: 'Position the joint offer', text: 'Shape a joint offer and story that partners are proud to take to their customers.' },
-  { n: '03', title: 'Build the toolkit', text: 'Campaigns, talk tracks and an AI toolkit that lets partners create their own marketing in minutes.' },
+  { n: '03', title: 'Give them the tools', text: 'Partner marketing assets, plus an AI toolkit partners log into to spin up their own campaigns in minutes.' },
   { n: '04', title: 'Activate the network', text: 'Get partners out there in front of their network faster, and keep the momentum going.' },
 ];
 
 // The service menu. No pricing on the site for now (Scott, 12/12/2026).
-// TODO (Scott): confirm lengths and what's included.
+// Sprint is 2 months (Scott, 17/12/2026). TODO (Scott): confirm what's included.
 export const services = [
   {
     id: 'review',
     step: 'Start here',
-    name: 'Partner review',
-    problem: "Partners aren't delivering what you hoped, and it's hard to tell whether it's the partners, the program or the marketing behind it.",
-    summary: "A 30-minute call where we go through your partner program together, look at which partners are worth backing and talk through what we'd fix first.",
+    name: 'Partner strategy review',
+    problem: "Partners aren't delivering what you hoped, and it's hard to tell whether it's the strategy, the partners or the marketing behind it.",
+    summary: "A 30-minute call where we go through your partner strategy together, look at which partners are worth backing and talk through what we'd fix first.",
     length: '30 minutes, no cost',
     href: '/contact',
   },
@@ -54,8 +54,8 @@ export const services = [
     step: 'Build the foundation',
     name: 'Partner marketing foundation sprint',
     problem: "You've got partners signed, but there's no real partner marketing behind them yet.",
-    summary: 'Six weeks building the foundations your partners need to sell you, from the joint offer and partner scoring through to a partner marketing toolkit and the AI toolkit, set up and ready to use.',
-    length: 'Usually 6 weeks',
+    summary: 'Two months building the foundations your partners need to sell you, from a review of your partner strategy and the joint offer through to partner marketing assets and the AI toolkit, live with your partners.',
+    length: '2 months',
     href: '/how-we-work#sprint',
   },
   {
@@ -63,17 +63,18 @@ export const services = [
     step: 'Keep it moving',
     name: 'Partner activation',
     problem: "You know what needs to happen, but nobody on the team has the time to run partner marketing every week.",
-    summary: 'We run partner marketing alongside your team, with joint plans and co-marketing for your focus partners and ready-to-run campaigns for the rest of the network.',
-    length: 'Ongoing, at least 3 months',
+    summary: 'A six-month program to get your partner program stood up, activated and firing. We run partner marketing alongside your team, with joint plans and co-marketing for your focus partners and ready-to-run campaigns for the rest of the network.',
+    length: '6-month program',
     href: '/how-we-work#activation',
   },
 ];
 
-// What a foundation sprint covers, week by week.
+// What a foundation sprint covers, over two months (Scott, 17/12/2026).
 export const sprintWeeks = [
-  { w: 'Week 1', title: 'Discovery and partner scoring', text: 'We get to know your product, customers and partners, and prioritise your partners with our framework so we know where to focus.' },
-  { w: 'Week 2', title: 'The joint offer', text: 'We shape the joint offer and story for each partner type, so partners can see how you fit their business and explain it to their customers.' },
-  { w: 'Weeks 3 and 4', title: 'The partner marketing toolkit', text: 'We build the toolkit: campaign-in-a-box, talk tracks, one-pagers and email and LinkedIn copy, plus the AI toolkit trained on your positioning.' },
-  { w: 'Week 5', title: 'Channels and first campaign', text: 'We map which channels work for your partners (email, LinkedIn, events and roundtables) and get the first campaign out with your focus partners.' },
-  { w: 'Week 6', title: 'Handover', text: 'You get your partner marketing readiness score, a 90-day plan and a team that knows how to keep it running, with or without us.' },
+  { w: 'Weeks 1 and 2', title: 'Partner strategy review', text: "We review your partner strategy, your program and your partners, then prioritise the partners worth backing so we know where to focus." },
+  { w: 'Week 3', title: 'The joint offer', text: 'We shape the joint offer and story for each partner type, so partners can see how you fit their business and explain it to their customers.' },
+  { w: 'Weeks 4 and 5', title: 'Partner marketing assets', text: 'Talk tracks, one-pagers, co-branded case studies and the core messaging partners need to start conversations.' },
+  { w: 'Week 6', title: 'The AI toolkit goes live', text: 'We set up the AI toolkit on your positioning, give your team and partners their logins and get the first partners creating campaigns.' },
+  { w: 'Week 7', title: 'Channels and first campaigns', text: 'We map which channels work for your partners (email, LinkedIn, events and roundtables) and get the first campaigns out with your focus partners.' },
+  { w: 'Week 8', title: 'Handover', text: 'You get your partner marketing readiness score, a 90-day plan and a team that knows how to keep it running, with or without us.' },
 ];

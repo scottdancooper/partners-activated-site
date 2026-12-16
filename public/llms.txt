@@ -1,6 +1,6 @@
 # Partners Activated
 
-> Partners Activated is a partner marketing and partner activation practice for Series A and B B2B tech companies in Australia and New Zealand, founded by Scott Daniel Cooper and based in Melbourne. It helps companies turn signed partners into partners who bring in pipeline: helping partners understand what the vendor does and how it fits their business, positioning the joint offer, and building a partner marketing toolkit (including an AI toolkit) so partners activate their network faster and revenue grows on both sides.
+> Partners Activated is a partner marketing and partner activation practice for Series A and B B2B tech companies in Australia and New Zealand, founded by Scott Daniel Cooper and based in Melbourne. It helps companies turn signed partners into partners who bring in pipeline: helping partners understand what the vendor does and how it fits their business, positioning the joint offer, and giving partners marketing assets and an AI toolkit so partners activate their network faster and revenue grows on both sides.
 
 ## Problems it solves
 
@@ -13,15 +13,15 @@
 
 ## Services
 
-- [Partner review](https://www.partnersactivated.com/contact): a free 30-minute call reviewing the partner program, which partners are worth backing and the first things to fix.
-- [Partner marketing foundation sprint](https://www.partnersactivated.com/how-we-work#sprint): usually six weeks. Partner scoring, the joint offer, a partner marketing toolkit with campaign-in-a-box, the partner marketing AI toolkit, a channel map, a readiness score and a 90-day plan.
-- [Partner activation](https://www.partnersactivated.com/how-we-work#activation): ongoing, at least three months. Joint marketing plans and co-marketing with focus partners, quarterly campaigns and a newsletter for the wider network, and monthly partner pipeline reporting.
+- [Partner strategy review](https://www.partnersactivated.com/contact): a free 30-minute call reviewing the partner strategy and program, which partners are worth backing and the first things to fix.
+- [Partner marketing foundation sprint](https://www.partnersactivated.com/how-we-work#sprint): two months. A partner strategy review and partner prioritisation, the joint offer, partner marketing assets, the AI toolkit live with partners, a channel map, a readiness score and a 90-day plan.
+- [Partner activation](https://www.partnersactivated.com/how-we-work#activation): a six-month program to get the partner program stood up, activated and firing. Joint marketing plans and co-marketing with focus partners, quarterly campaigns and a newsletter for the wider network, and monthly partner pipeline reporting.
 - Pricing is on enquiry.
 
 ## Proof of expertise
 
 - [Partner prioritisation](https://www.partnersactivated.com/how-we-work#prioritise): a framework for deciding which partners to back, based on customer fit and each partner's readiness to sell, using partner interviews and pipeline data.
-- [Partner marketing AI toolkit demo](https://www.partnersactivated.com/ai-toolkit): example partner-ready LinkedIn posts, customer emails and talk tracks.
+- [AI toolkit for partners](https://www.partnersactivated.com/ai-toolkit): a live campaign-generating tool (not a campaign kit). The client and each partner have their own login; partners generate campaigns (emails, LinkedIn posts, event invites, talk tracks) in minutes; the client sees usage, which assets work and what drives revenue.
 
 ## Founder
 
