@@ -10,13 +10,13 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 3);
 ---
 <Base title="Partners Activated | Partner marketing for B2B tech in Australia"
-  description="Signed the partners, but the revenue isn't coming through? Partners Activated helps B2B tech companies in Australia get partners activated, with partner marketing foundation sprints, the Partner Marketing AI Toolkit for partners and ongoing partner activation.">
+  description="Signed the partners, but the revenue isn't landing yet? Partners Activated helps B2B tech companies in Australia get partners activated, with partner marketing foundation sprints, the Partner Marketing AI Toolkit for partners and ongoing partner activation.">
 
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <span class="eyebrow">Partner marketing for B2B tech companies</span>
-        <h1>Signed the partners, but the revenue <span class="hl">isn't coming through?</span></h1>
+        <h1>Signed the partners, but the revenue <span class="hl">isn't landing yet?</span></h1>
         <p class="lead">It's one of the most common things we hear from founders. Everyone was keen when the agreements were signed, but a few months on your partners still aren't sure what you do, how it fits with what they sell, or how to bring it up with their customers. We help you fix that, so partners activate their network faster and the revenue shows up on both sides, whether that's new business, faster sales cycles or customers who stay longer.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact">{site.cta}</a>
@@ -52,7 +52,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
     <div class="container accel-grid">
       <div>
         <span class="eyebrow">From the room at Hockey Stick Advisory Accelerate 2026</span>
-        <h2 id="accel-h">Activating partners is the <span class="hl">biggest challenge.</span></h2>
+        <h2 id="accel-h">Activating partners is the<br /><span class="hl nowrap">biggest challenge.</span></h2>
         <p>At Accelerate 2026, Hockey Stick Advisory's partnerships summit in Melbourne, the Hockey Stick team polled the room live all day. Activating partners came up as the biggest challenge partnership teams are facing, well ahead of recruiting them. That's exactly the problem Partners Activated is built to fix.</p>
         <p class="src muted">Source: <a href="https://hockeystickadvisory.com/blog/accelerate-2026-wrap-up" rel="noopener">Accelerate 2026 wrap-up, Hockey Stick Advisory</a></p>
       </div>
@@ -193,6 +193,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   .services { margin-top: 32px; }
   .accel { background: var(--white); padding-block: var(--space); border-top: 1px solid var(--silver); }
   .accel-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+  .nowrap { white-space: nowrap; }
   .accel .src { font-size: .85rem; margin: 0; }
   .accel-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .accel-stats li { background: var(--ice-tint); border-radius: var(--radius-lg); padding: 22px 24px; }

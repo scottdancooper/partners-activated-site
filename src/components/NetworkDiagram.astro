@@ -1,53 +1,36 @@
 ---
-// Signature connection diagram (Scott 17/12/2026): you and an activated partner,
-// each with a sales team, both selling into the same customers.
-const ink = '#0F1E33';
-const steel = '#2F5B85';
-const you = { x: 78, y: 120 };
-const partner = { x: 78, y: 340 };
-const yourSales = { x: 250, y: 120 };
-const theirSales = { x: 250, y: 340 };
-const customers = [{ x: 452, y: 130 }, { x: 452, y: 230 }, { x: 452, y: 330 }];
-const team = (c: { x: number; y: number }) => [-30, 0, 30].map((dx) => ({ x: c.x + dx, y: c.y }));
+// Signature connection diagram: your company, your partners and their customers.
+// One active partner (Sunshine) lighting up its network. Flat colours, Midnight lines.
+const partners = [
+  { x: 330, y: 92, active: false },
+  { x: 352, y: 228, active: true },
+  { x: 322, y: 362, active: false },
+];
+const fan = (px: number, py: number) => [-46, -16, 14, 44].map((dy, i) => ({ x: 468 + (i % 2) * 22, y: py + dy }));
 ---
 <svg class="net" viewBox="0 0 540 460" role="img" aria-labelledby="net-t">
-  <title id="net-t">Diagram: you and an activated partner, each with a sales team, both selling to the same customers</title>
+  <title id="net-t">Diagram: your company connected to three partners, with one activated partner reaching its own customers</title>
   <!-- zones -->
-  <rect x="188" y="78" width="124" height="84" rx="42" fill="#BFD6EA" opacity=".55" />
-  <rect x="188" y="298" width="124" height="84" rx="42" fill="#BFD6EA" opacity=".55" />
-  <rect x="404" y="78" width="96" height="304" rx="48" fill="#BFD6EA" opacity=".55" />
-
-  <!-- partnership link -->
-  <line x1={you.x} y1={you.y} x2={partner.x} y2={partner.y} stroke={ink} stroke-width="3" />
-  <rect x="22" y="216" width="112" height="28" rx="14" fill="#fff" stroke={ink} stroke-width="1.5" />
-  <text x="78" y="235" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill={ink}>Partnership</text>
-
-  <!-- to sales teams -->
-  <line x1={you.x} y1={you.y} x2={yourSales.x - 30} y2={yourSales.y} stroke={ink} stroke-width="2.5" />
-  <line x1={partner.x} y1={partner.y} x2={theirSales.x - 30} y2={theirSales.y} stroke={ink} stroke-width="2.5" />
-
-  <!-- sales to customers -->
-  {customers.map((c) => <line x1={yourSales.x + 30} y1={yourSales.y} x2={c.x} y2={c.y} stroke={ink} stroke-width="2" opacity=".55" />)}
-  {customers.map((c) => <line x1={theirSales.x + 30} y1={theirSales.y} x2={c.x} y2={c.y} stroke={ink} stroke-width="2.5" />)}
-
-  <!-- sales team dots -->
-  {team(yourSales).map((d) => <circle cx={d.x} cy={d.y} r="11" fill="#fff" stroke={ink} stroke-width="2.5" />)}
-  {team(theirSales).map((d) => <circle cx={d.x} cy={d.y} r="11" fill="#F6D046" stroke={ink} stroke-width="2.5" />)}
-
-  <!-- customers -->
-  {customers.map((c) => <circle cx={c.x} cy={c.y} r="16" fill={ink} />)}
-
-  <!-- you and partner -->
-  <circle cx={you.x} cy={you.y} r="40" fill={ink} />
-  <text x={you.x} y={you.y + 5} text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#fff">You</text>
-  <circle cx={partner.x} cy={partner.y} r="40" fill="#F6D046" stroke={ink} stroke-width="3" />
-  <text x={partner.x} y={partner.y + 5} text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill={ink}>Partner</text>
-
-  <!-- labels -->
-  <text x="250" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill={steel}>YOUR SALES TEAM</text>
-  <text x="250" y="410" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill={steel}>PARTNER SALES TEAM</text>
-  <text x="452" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill={steel}>CUSTOMERS</text>
-  <text x="452" y="410" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill={ink}>Revenue on both sides</text>
+  <circle cx="120" cy="228" r="92" fill="#BFD6EA" opacity=".55" />
+  <rect x="424" y="32" width="100" height="400" rx="50" fill="#BFD6EA" opacity=".55" />
+  <!-- links: you to partners -->
+  {partners.map((p) => <line x1="120" y1="228" x2={p.x} y2={p.y} stroke="#0F1E33" stroke-width={p.active ? 3 : 2} opacity={p.active ? 1 : .45} />)}
+  <!-- links: partners to their customers -->
+  {partners.map((p) => fan(p.x, p.y).map((c) => (
+    <line x1={p.x} y1={p.y} x2={c.x} y2={c.y} stroke="#0F1E33" stroke-width={p.active ? 2.5 : 1.5} opacity={p.active ? 1 : .3} />
+  )))}
+  {partners.map((p) => fan(p.x, p.y).map((c) => (
+    <circle cx={c.x} cy={c.y} r={p.active ? 9 : 7} fill={p.active ? '#0F1E33' : '#fff'} stroke="#0F1E33" stroke-width="2" opacity={p.active ? 1 : .45} />
+  )))}
+  <!-- partners -->
+  {partners.map((p) => p.active
+    ? <circle cx={p.x} cy={p.y} r="27" fill="#F6D046" stroke="#0F1E33" stroke-width="3" />
+    : <circle cx={p.x} cy={p.y} r="20" fill="#fff" stroke="#0F1E33" stroke-width="2.5" opacity=".6" />)}
+  <!-- you -->
+  <circle cx="120" cy="228" r="40" fill="#0F1E33" />
+  <text x="120" y="233" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#fff">You</text>
+  <text x="352" y="285" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="14" fill="#0F1E33">Partner</text>
+  <text x="474" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#2F5B85">THEIR CUSTOMERS</text>
 </svg>
 <style>
   .net { width: 100%; height: auto; max-width: 560px; }
