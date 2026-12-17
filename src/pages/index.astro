@@ -4,21 +4,20 @@ import NetworkDiagram from '../components/NetworkDiagram.astro';
 import Journey from '../components/Journey.astro';
 import Quote from '../components/Quote.astro';
 import { site, pains, services } from '../data/site';
-import { testimonials, hsaStats, hsaSource, frameworkClients } from '../data/testimonials';
+import { testimonials, frameworkClients } from '../data/testimonials';
 import LogoMarquee from '../components/LogoMarquee.astro';
-import PhotoStrip from '../components/PhotoStrip.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 3);
 ---
 <Base title="Partners Activated | Partner marketing for B2B tech in Australia"
-  description="Signed the partners, but the deals aren't coming through? Partners Activated helps Series A and B B2B tech companies in Australia get partners selling, with partner marketing foundation sprints, the Partner Marketing AI Toolkit for partners and ongoing partner activation.">
+  description="Signed the partners, but the revenue isn't coming through? Partners Activated helps B2B tech companies in Australia get partners activated, with partner marketing foundation sprints, the Partner Marketing AI Toolkit for partners and ongoing partner activation.">
 
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <span class="eyebrow">Partner marketing for B2B tech companies</span>
-        <h1>Signed the partners, but the deals <span class="hl">aren't coming through?</span></h1>
-        <p class="lead">It's one of the most common things we hear from founders. Everyone was keen when the agreements were signed, but a few months on your partners still aren't sure what you do, how it fits with what they sell, or how to bring it up with their customers. We help you fix that, so partners can activate their network faster and the revenue shows up on both sides.</p>
+        <h1>Signed the partners, but the revenue <span class="hl">isn't coming through?</span></h1>
+        <p class="lead">It's one of the most common things we hear from founders. Everyone was keen when the agreements were signed, but a few months on your partners still aren't sure what you do, how it fits with what they sell, or how to bring it up with their customers. We help you fix that, so partners activate their network faster and the revenue shows up on both sides, whether that's new business, faster sales cycles or customers who stay longer.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact">{site.cta}</a>
           <a class="btn btn--secondary" href="/how-we-work">See how we work</a>
@@ -52,9 +51,9 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   <section class="accel" aria-labelledby="accel-h">
     <div class="container accel-grid">
       <div>
-        <span class="eyebrow">From the room at Accelerate 2026</span>
+        <span class="eyebrow">From the room at Hockey Stick Advisory Accelerate 2026</span>
         <h2 id="accel-h">Activating partners is the <span class="hl">biggest challenge.</span></h2>
-        <p>At Accelerate 2026, Hockey Stick Advisory's partnerships summit in Melbourne, we polled the room live all day. Activating partners came up as the biggest challenge partnership teams are facing, well ahead of recruiting them. That's exactly the problem Partners Activated is built to fix.</p>
+        <p>At Accelerate 2026, Hockey Stick Advisory's partnerships summit in Melbourne, the Hockey Stick team polled the room live all day. Activating partners came up as the biggest challenge partnership teams are facing, well ahead of recruiting them. That's exactly the problem Partners Activated is built to fix.</p>
         <p class="src muted">Source: <a href="https://hockeystickadvisory.com/blog/accelerate-2026-wrap-up" rel="noopener">Accelerate 2026 wrap-up, Hockey Stick Advisory</a></p>
       </div>
       <ul class="accel-stats">
@@ -68,17 +67,10 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
 
   <section class="section section--tint">
     <div class="container">
-      <span class="eyebrow">How we get partners selling</span>
-      <h2>Partners sell what they understand and can see working for them.</h2>
+      <span class="eyebrow">How we get partners activated</span>
+      <h2>Partners get behind what they understand and can see working for them.</h2>
       <p class="lead">Most partner programs get stuck because partners are left to work it out on their own. We take them through the whole journey, from understanding how you fit their business through to campaigns they can run in their own name.</p>
       <Journey />
-      <div class="journey-photos">
-        <PhotoStrip photos={[
-          { src: '/images/events/learning-meetup.jpg', alt: 'Scott working through ideas with a group at a meetup', caption: 'Working it through together, the way we run partner workshops' },
-          { src: '/images/events/going-global-panel.jpg', alt: 'Scott speaking on a founder panel', caption: 'On the Going Global founder panel' },
-          { src: '/images/events/cost-of-capital.jpg', alt: 'Scott on stage at The Cost of Capital', caption: 'The Cost of Capital, with Tractor Ventures' },
-        ]} />
-      </div>
     </div>
   </section>
 
@@ -110,13 +102,13 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   <section class="section section--tint">
     <div class="container grid-2 tools">
       <a class="tool no-hl" href="/how-we-work#prioritise">
-        <span class="eyebrow">Know where to focus</span>
-        <h3>Prioritise the partners worth backing</h3>
-        <p>Not every partner deserves the same time and budget. We use a proven framework to work out which partners are most likely to bring in revenue, which ones to develop and which to keep light, so your effort goes where it pays off.</p>
+        <span class="eyebrow">Know where to focus and how to position</span>
+        <h3>Prioritise the partners worth backing, with the right message</h3>
+        <p>Not every partner deserves the same time and budget. We use a proven framework to work out which partners are most likely to bring in revenue, which ones to develop and which to keep light, then shape the message for each so your effort goes where it pays off.</p>
         <span class="link">How we prioritise partners</span>
       </a>
       <a class="tool no-hl" href="/ai-toolkit">
-        <span class="eyebrow">See it working</span>
+        <span class="eyebrow">Get your partners activated</span>
         <h3>The Partner Marketing AI Toolkit</h3>
         <p>A live AI tool you give your partners so they can drive revenue. Partners log in, generate campaigns in minutes and copy them straight into their own email or LinkedIn, and you see which partners are creating which campaigns, and for which customer segments.</p>
         <span class="link">See the toolkit</span>
@@ -138,27 +130,18 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   <section class="section section--tint">
     <div class="container founder">
       <div class="founder-photo">
-        <img src="/images/scott-portrait.jpg" alt="Scott Daniel Cooper, founder of Partners Activated" width="900" height="1350" loading="lazy" />
+        <img src="/images/scott-hero.jpg" alt="Scott Cooper, founder of Partners Activated" width="1637" height="1500" loading="lazy" />
       </div>
       <div>
         <span class="eyebrow">Who you'll be working with</span>
-        <h2>Led by Scott Daniel Cooper.</h2>
-        <p>From 2023 through 2026 Scott has been part of the leadership team scaling Hockey Stick Advisory, where he led marketing operations and built out the partner activation framework, working with companies like ELMO Software, RecordPoint and Qbox.</p>
+        <h2>Led by Scott Cooper.</h2>
+        <p>From 2023 through 2026 Scott has been part of the leadership team scaling Hockey Stick Advisory, where he led marketing operations and built out the partner activation framework, working with companies like ELMO, SafetyCulture, RecordPoint, SprintSuite, LYRO Robotics and many more.</p>
         <p>Partners Activated has grown out of that work, and runs in partnership with Hockey Stick Advisory. Before that, Scott spent more than 10 years leading marketing and operations in B2B tech, including VP of Marketing at Go1 through to double unicorn and COO at Drawboard and Versus Merch. You'll be working with Scott directly, alongside a small team.</p>
         <p><a class="link" href="/about">More about us</a> <span class="muted">·</span> <a class="link" href={site.sdc} rel="noopener">Scott's marketing and operations advisory</a></p>
       </div>
     </div>
   </section>
 
-  <section class="stats-band" aria-labelledby="stats-h">
-    <div class="container">
-      <span class="eyebrow" id="stats-h">The track record behind it</span>
-      <div class="stats">
-        {hsaStats.map((s) => (<div><span class="n">{s.n}</span><span class="l">{s.l}</span></div>))}
-      </div>
-      <p class="src muted">Figures published by <a href={hsaSource} rel="noopener">Hockey Stick Advisory</a>, from its client engagements.</p>
-    </div>
-  </section>
 
   <section class="section">
     <div class="container">
@@ -166,7 +149,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
         <div>
           <span class="eyebrow">Coming in 2027</span>
           <h2>The state of partner marketing in Australia.</h2>
-          <p>We're talking to founders and partner leaders at Series A and B tech companies about what's working with partners, what isn't and where the budget is going. If you'd like to take part, or just get a copy of the report first, let us know.</p>
+          <p>We're talking to partner leaders and partner marketers at B2B tech companies about what's working with partners, what isn't and where the budget is going. If you'd like to take part, or just get a copy of the report first, let us know.</p>
         </div>
         <a class="btn btn--secondary" href="/contact?topic=research">Register your interest</a>
       </div>
@@ -247,7 +230,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   .founder { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: center; }
   .founder-photo { position: relative; }
   .founder-photo::before { content: ''; position: absolute; inset: 28px -20px -20px 28px; background: var(--ice); border-radius: var(--radius-lg); }
-  .founder-photo img { position: relative; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; width: 100%; }
+  .founder-photo img { position: relative; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; width: 100%; }
   @media (max-width: 820px) { .founder { grid-template-columns: 1fr; } .founder-photo { max-width: 320px; } }
 
   .research { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; margin-bottom: var(--space); }

@@ -4,11 +4,11 @@
 
 ## Problems it solves
 
-- Partners are signed but few are sending deals
+- Partners are signed but few are bringing in revenue
 - Partners can't explain what the vendor does or why their customers should care
 - Nobody owns partner marketing
 - Every partner wants collateral, built one at a time
-- No visibility of partner-sourced or partner-influenced pipeline for the board
+- No clear view of which partners are active and what they're running
 - Partners go quiet a few months after launch
 
 ## Services

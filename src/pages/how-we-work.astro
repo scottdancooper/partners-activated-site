@@ -21,9 +21,9 @@ const photos: Record<string, { src: string; alt: string; caption: string }> = {
 const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title="How we work | Partners Activated"
-  description="How Partners Activated gets partners selling: a partner review, a two-month partner marketing foundation sprint with the Partner Marketing AI Toolkit, and ongoing partner activation for Series A and B B2B tech."
+  description="How Partners Activated gets partners activated: a partner review, a two-month partner marketing foundation sprint with the Partner Marketing AI Toolkit, and ongoing partner activation for Series A and B B2B tech."
   schema={schema}>
-  <PageHero eyebrow="How we work" title="Getting your partners out there <span class='hl'>selling you.</span>"
+  <PageHero eyebrow="How we work" title="Getting your partners <span class='hl'>activated.</span>"
     lead="Most partners want to sell you, they just don't have the time to work out how. We give them everything they need to do it, and we set your team up to keep it going."
     photo="/images/scott-wide.jpg" alt="Scott Daniel Cooper" pos="50% 25%" />
 
@@ -80,7 +80,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
             <ul class="dots">
               <li><strong>With your focus partners:</strong> joint marketing plans, co-branded case studies and solution overviews, joint webinars and events, and pipeline tracked against an agreed target</li>
               <li><strong>Across the rest of your network:</strong> ready-to-run campaigns every quarter, a partner newsletter and simple prompts that make it easy for partners to share you with their customers</li>
-              <li><strong>For your team:</strong> monthly reporting on partner-sourced and partner-influenced pipeline, so you can show the board what partners are bringing in</li>
+              <li><strong>For your team:</strong> monthly reporting on partner activity, campaigns and results, so you can see which partners are activated and where to focus next</li>
             </ul>
           )}
           {s.id === 'review' && <div class="btn-row"><a class="btn btn--primary" href="/contact">{site.cta}</a></div>}

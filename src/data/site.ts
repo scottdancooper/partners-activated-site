@@ -9,24 +9,24 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/scottdanielcooper/',
   sdc: 'https://www.scottdanielcooper.io',
   location: 'Melbourne, Australia',
-  cta: 'Book a partner marketing review',
+  cta: 'Book a partner activation review',
 };
 
 export const nav = [
   { href: '/how-we-work', label: 'How we work' },
-  { href: '/ai-toolkit', label: 'AI Toolkit' },
+  { href: '/ai-toolkit', label: 'Partner Marketing AI Toolkit' },
   { href: '/insights', label: 'Insights' },
   { href: '/about', label: 'About' },
 ];
 
 // The partner problems founders bring to us, shown first on the home page (lead with the pain, Scott 16/12/2026).
 export const pains = [
-  { pain: "We've signed partners, but hardly any of them are sending deals.", fix: 'A clear way to prioritise your partners, so your time and budget go to the ones most likely to bring in revenue.' },
+  { pain: "We've signed partners, but hardly any of them are bringing in revenue.", fix: 'A clear way to prioritise your partners, so your time and budget go to the ones most likely to move the needle for you.' },
   { pain: "Our partners can't explain what we do, or why their customers should care.", fix: 'A joint offer and story that shows how you fit their business, written for their sales team.' },
   { pain: 'Nobody really owns partner marketing.', fix: 'A partner marketing foundation with clear owners, a 90-day plan and a rhythm your team can keep running.' },
-  { pain: "Every partner wants collateral, and we're building it one at a time.", fix: 'A partner marketing toolkit, with ready-to-run campaigns partners can send under their own name.' },
-  { pain: "We can't tell the board what partners are actually bringing in.", fix: 'Regular reporting on partner-sourced and partner-influenced pipeline, so you can show the board what partners are bringing in.' },
+  { pain: "Every partner wants collateral, and we're building it one at a time.", fix: 'The Partner Marketing AI Toolkit, so partners can spin up their own campaigns in minutes, in their own name.' },
   { pain: 'Partners went quiet a few months after launch.', fix: 'An activation plan that keeps them engaged, with joint plans for focus partners and regular campaigns for everyone else.' },
+  { pain: "We can't see which partners are actually doing anything.", fix: "A simple view of partner activity: who's active, what they're running and which customers they're reaching, so you know where to put more effort." },
 ];
 
 // The story of how we work, shown as a connection diagram.

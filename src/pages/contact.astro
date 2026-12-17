@@ -11,14 +11,14 @@ const topics = [
   { value: 'other', label: 'Something else' },
 ];
 ---
-<Base title="Book a partner marketing review | Partners Activated" description="Book a 30-minute partner marketing review with Partners Activated, or send us a message about your partner program." cta={false}>
+<Base title="Book a partner activation review | Partners Activated" description="Book a 30-minute partner activation review with Partners Activated, or send us a message about your partner program." cta={false}>
   <PageHero eyebrow="Contact" title="Let's take a look at <span class='hl'>your partners.</span>" lead="The easiest way to start is a 30-minute partner review. We'll go through your partner strategy together and talk through what we'd fix first. If you'd rather send a message, we'll get back to you within one business day."
     photo="/images/scott-35.jpg" alt="Scott Daniel Cooper" pos="50% 22%" />
 
   <section class="section">
     <div class="container contact-grid">
       <div>
-        <h2>Book a partner marketing review</h2>
+        <h2>Book a partner activation review</h2>
         <div class="calendly-inline-widget" data-url={`${site.calendly}?hide_gdpr_banner=1&background_color=ffffff&text_color=0f1e33&primary_color=2f5b85`} style="min-width:280px;height:700px;"></div>
         <script is:inline type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
         <noscript><p><a href={site.calendly}>Open the booking page</a></p></noscript>
@@ -64,7 +64,7 @@ const topics = [
       form.reset();
       if (status) status.textContent = "Thanks for reaching out! We'll be in touch within one business day.";
     } catch {
-      if (status) status.textContent = "Sorry, that didn't go through. Please try again, or book a partner marketing review instead.";
+      if (status) status.textContent = "Sorry, that didn't go through. Please try again, or book a partner activation review instead.";
     } finally { btn.disabled = false; }
   });
 </script>
