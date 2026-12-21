@@ -1,189 +1,168 @@
-// Toolkit demo content (Scott 21/12/2026: detailed, human, partner-specific, no hashtags).
-// Made-up vendor (Northwind Payroll) and made-up partners. Each output is written for one partner's
-// customers and voice, using the inputs the toolkit is set up with: positioning and joint offer,
-// the partner's customers, voice and brand, the product, industry and ICP guides, and 2026-27 writing guides.
+// Toolkit demo content (Scott 21/12/2026): made-up compliance software vendor, three made-up partners,
+// each with two customer segments, two outcome goals and three assets (LinkedIn, email, talk track).
+// Pieces are written per partner, per segment and per goal, then assembled, so every combination is specific.
 // Partner stories are things the partner adds in the toolkit; the toolkit never invents them.
 
-export type DemoOutput = { title: string; added: string; why: string[]; text: string };
-export type DemoPartner = { id: string; label: string; name: string; profile: string; outputs: Record<'li' | 'email' | 'talk', DemoOutput> };
+export const vendor = 'Northwind Compliance';
 
-export const vendor = 'Northwind Payroll';
+export const goals = [
+  { id: 'meeting', label: 'Start a conversation', why: 'Goal: start a conversation, so the ask is one short, specific call' },
+  { id: 'event', label: 'Invite to an event', why: 'Goal: event invite, so the ask is a seat, not a sales call' },
+];
+
+export const assetWhy = {
+  li: 'LinkedIn guide: open with a real moment, short paragraphs, no hashtags',
+  email: 'Email guide: under 150 words, plain text, picks up a real conversation, one ask',
+  talk: 'Talk track guide: start with a question, one point to land, answers ready',
+};
+
+type Seg = { id: string; label: string; added: string; why: string; li: string; to: string; context: string; subject: Record<string, string>; when: string; question: string };
+type Goal = { li: string; email: string; talk: string };
+export type DemoPartner = {
+  id: string; label: string; name: string; profile: string; voice: string; signoff: string;
+  li: string; email: string; point: string; objections: [string, string][];
+  segments: Seg[]; goals: Record<string, Goal>;
+};
 
 export const demoPartners: DemoPartner[] = [
   {
-    id: 'acc', label: 'Accounting firm', name: 'Harbour Accounting',
-    profile: 'Geelong accounting firm. Mostly cafes, restaurants and trades businesses. Warm, plain-spoken, a bit of local colour.',
-    outputs: {
-      li: {
-        title: 'LinkedIn post', added: "A cafe client who'd been underpaying Sunday penalty rates",
-        why: ['Opens with a real client moment Priya added, not a product claim', 'Hospitality ICP guide: pays get done after close, award penalties are the risk', 'LinkedIn guide: short paragraphs, no hashtags, one low-pressure ask'],
-        text: `One of our cafe clients found out last month they'd been underpaying a casual's Sunday rates for most of the year.
-
-Nobody did anything dodgy. The award changed, the spreadsheet didn't, and the owner was doing pays at 10pm on a Tuesday after close.
-
-We sorted the back pay together, but it got me thinking about how many of our hospitality and trades clients are still running payroll exactly the same way.
-
-So we've started setting clients up on Northwind Payroll. It works out penalties and overtime straight from the roster, pays super on time, and syncs into Xero, which means we're not untangling it all at BAS time.
-
-If pays are still eating into your Tuesday nights, send me a message and I'll show you what it looks like for your business. No pressure either way.`,
-      },
-      email: {
-        title: 'Customer email', added: 'Sam, owner of two cafes, mentioned rostering headaches at his last BAS meeting',
-        why: ['Picks up a real conversation, so it reads like Priya, not a campaign', 'Joint offer: Harbour joins the call and keeps it practical', 'Email guide: under 150 words, plain text, one clear ask'],
-        text: `Subject: Sunday rates and your pay runs
-
-Hi Sam,
-
-Hope the Christmas rush has been kind to you both.
-
-You mentioned at our last catch-up that rosters across the two cafes have been a juggle. With the latest award increases, a couple of our other hospitality clients have found small underpayments on weekend and late-night shifts, which is really easy to miss when pays are done from a spreadsheet.
-
-We've been moving clients onto Northwind Payroll. It calculates penalties straight from your roster and syncs with Xero, so wages, super and your BAS all line up without us chasing numbers.
-
-Would 20 minutes in January be worth it to see how it would look with your current roster? I'll jump on the call too so we keep it practical.
-
-Cheers,
-Priya`,
-      },
-      talk: {
-        title: 'Talk track', added: 'Used in BAS and year-end reviews',
-        why: ['Built around the moment Priya actually sees clients', 'Objection answers come from approved Northwind claims', 'Talk track guide: start with a question, not a pitch'],
-        text: `When to bring it up
-At a BAS or year-end review, when a hospitality or trades client mentions pays taking ages, staff querying their pay, or rosters changing week to week.
-
-Open with a question
-"How long are pays taking you each week at the moment, and who's checking the weekend rates?"
-
-If they say it's all fine
-"That's great to hear. A few of our cafe clients said the same, and when we spot-checked a couple of weekend shifts we found some small gaps. Happy to check one pay run with you if you like."
-
-How to describe Northwind in your own words
-"It reads the award for you, pulls the hours from your roster and drops everything into Xero, so we're not fixing things at BAS time."
-
-If they ask about cost
-"It's priced per employee each month, so it grows with you. Northwind will give you an exact number on the call."
-
-If they're nervous about switching
-"Northwind moves your staff details across and runs one pay alongside your current setup first, so nothing changes until you're comfortable."
-
-Next step
-Offer a 20-minute call in the next fortnight with you on it.`,
-      },
-    },
-  },
-  {
     id: 'msp', label: 'IT services provider', name: 'Brightline IT',
-    profile: 'Brisbane managed IT provider. Looks after multi-site allied health clinics with 30 to 150 staff. Direct, systems-minded, no fluff.',
-    outputs: {
-      li: {
-        title: 'LinkedIn post', added: 'The number of systems a new starter needs at a typical clinic',
-        why: ["Leads with Brightline's world (logins, access, offboarding), not payroll", 'Allied health ICP guide: multi-site onboarding is the pain', 'LinkedIn guide: a specific number in the first line, no hashtags'],
-        text: `Most of the clinics we look after have between six and ten systems that touch an employee.
-
-Rostering, practice management, payroll, super, the HR folder on the shared drive, and usually a spreadsheet someone built years ago that nobody wants to touch.
-
-Every one of those is another login to set up when someone starts, and another one to remember to shut off when they leave. That second part is where we see the real risk.
-
-For a few clients we've cut that back by moving payroll, leave and onboarding into Northwind Payroll and connecting it to the tools they already run. Single sign-on through Microsoft 365, one place to manage access, and offboarding is one step instead of six.
-
-If you run a multi-site practice and your new starter checklist keeps getting longer, I'm happy to walk you through how we've set it up.`,
+    profile: 'Brisbane managed IT provider for clinics and professional services firms with 30 to 150 staff. Direct, systems-minded, no fluff.',
+    voice: "Written in Tom's voice: direct and systems-first",
+    signoff: 'Tom',
+    li: "We've started rolling out Northwind Compliance for a few clients. Policies, staff training, incidents and risks all sit in one place, it chases people when training is due, and when an auditor or insurer asks for evidence it's a couple of clicks instead of a week of digging.",
+    email: "We've been setting a few clients up on Northwind Compliance. It keeps your policies, staff training and incident register in one place, sends reminders when something's due, and pulls an audit-ready report when you need one. It also sits neatly alongside the Microsoft 365 setup we already manage for you.",
+    point: 'Northwind keeps policies, training and incidents in one place and produces the evidence when someone asks for it. It runs alongside the Microsoft 365 setup we already manage, with single sign-on.',
+    objections: [
+      ["If they say it's all in SharePoint", '"That\'s a good start. The hard part is knowing who\'s read what, and when training lapses. Northwind tracks that for you."'],
+      ['If they ask about data security', '"It\'s hosted in Australia, with MFA and role-based access, and we set it up under the same policies we already manage for you."'],
+    ],
+    segments: [
+      {
+        id: 'clinics', label: 'Allied health clinics', added: 'A clinic laptop went missing, and proving what happened took three days',
+        why: 'Allied health ICP guide: patient privacy and staff training records are the pressure points',
+        li: "A clinic we look after had a laptop go missing from the car park last month.\n\nIt was encrypted, so the patient data was fine. What took three days was proving it: who had access, what training they'd done, which privacy policy was current and what the clinic did next.\n\nMost clinics have all of that somewhere. It's just spread across email, the shared drive and someone's memory.",
+        to: 'Jess',
+        context: "Hope the clinics are winding down nicely for Christmas.\n\nAfter the laptop last month, you mentioned how long it took to pull together who had access, what training they'd done and which policy was current. That's the part that worries me most for clinics, especially with privacy rules tightening.",
+        subject: { meeting: 'Making the next privacy question easier', event: 'Privacy breakfast for practice managers' },
+        when: 'In a quarterly IT review, after any security incident, or when a clinic asks how they would prove compliance to an insurer.',
+        question: 'If a patient asked what happened to their data tomorrow, how long would it take you to show them?',
       },
-      email: {
-        title: 'Customer email', added: 'Jess, practice manager, said onboarding a new physio took most of a day',
-        why: ["Opens on Jess's own words from the quarterly review", 'Positions Northwind as part of the IT fix, which is how Brightline sells', 'Email guide: specific subject line, one ask with a time'],
-        text: `Subject: Getting new starters set up in one go
-
-Hi Jess,
-
-Quick one off the back of our quarterly review. You mentioned onboarding the new physio took the best part of a day across rostering, payroll and the shared drive.
-
-We've fixed that for a couple of other clinics by bringing payroll, leave and onboarding into Northwind Payroll and connecting it to Microsoft 365 and your rostering tool. New starters get one login on day one, and when someone leaves we switch off access in one place.
-
-I can show you how it's running at another clinic in about 20 minutes. Would Tuesday or Wednesday next week work?
-
-Tom`,
+      {
+        id: 'prof', label: 'Professional services firms', added: "A law firm's cyber insurer asked for staff training evidence at renewal",
+        why: 'Professional services ICP guide: insurers and clients now want evidence, not promises',
+        li: "Cyber insurance renewals have changed.\n\nA law firm we look after got a 40-question form this year, and half of it wasn't about firewalls. It was about people: who's done security training and when, how incidents get logged, and whether policies are actually signed off.\n\nThe technical questions took an afternoon. Finding the evidence for the people questions took two weeks.",
+        to: 'Rachel',
+        context: "Hope things are settling down before the break.\n\nWhen we talked about the insurance renewal, the part that took longest wasn't the technical questions. It was finding evidence of staff training and signed policies, and clients and insurers are only going to ask for more of that.",
+        subject: { meeting: 'Your next insurance renewal', event: 'Breakfast briefing: what insurers are asking for' },
+        when: 'At insurance renewal time, in a quarterly review, or when a firm takes on a client with strict security requirements.',
+        question: 'When your insurer last asked for proof of staff training, where did you go to find it?',
       },
-      talk: {
-        title: 'Talk track', added: 'Used in quarterly IT reviews and security conversations',
-        why: ["Frames payroll as an access and security question, Brightline's lane", 'Answers the accountant question that comes up every time', 'Talk track guide: one point to land, clear next step'],
-        text: `When to bring it up
-In a quarterly IT review, a security conversation, or the next time a client asks you to set up a new starter.
-
-Open with a question
-"How many systems does a new starter need on day one, and who's setting all of those up?"
-
-The one point to land
-Fewer systems means fewer logins and less risk when someone leaves. Northwind handles payroll, leave and onboarding in one place and connects to Microsoft 365 for single sign-on.
-
-If they say payroll is the accountant's job
-"Totally, and Northwind syncs straight into Xero or MYOB, so your accountant still gets everything they need. We just take out the double entry."
-
-If they ask about data security
-"Data's hosted in Australia, with MFA and role-based access, and we set it up under the same Microsoft policies we already manage for you."
-
-Next step
-Offer a short demo with Northwind, then a scoping session with us on the integrations.`,
+    ],
+    goals: {
+      meeting: {
+        li: "If that sounds familiar, send me a message and I'll show you how we've set it up for another client. It takes about 20 minutes.",
+        email: "I can show you how it's running for another client in about 20 minutes. Would Tuesday or Wednesday next week work?",
+        talk: "Offer a 20-minute look at how it's set up for another client, then a scoping session with us.",
+      },
+      event: {
+        li: "We're running a short breakfast briefing in Brisbane in February on what auditors and insurers are asking for now, and how to have the evidence ready. If you'd like a spot, send me a message.",
+        email: "We're running a small breakfast briefing in February with the Northwind team on exactly this. Would you like me to save you a seat? You're welcome to bring someone from the team too.",
+        talk: 'Invite them to the February breakfast briefing, and offer to save seats for them and their office manager.',
       },
     },
   },
   {
     id: 'hr', label: 'HR consultancy', name: 'People First Advisory',
-    profile: 'Sydney HR consultancy. Works with aged care and early childhood providers. Considered and caring, careful with compliance language.',
-    outputs: {
-      li: {
-        title: 'LinkedIn post', added: "Mel's view that underpayments are a trust issue, not just a compliance one",
-        why: ["Carries Mel's point of view, so it sounds like her and not the vendor", 'Care sector ICP guide: multiple awards, daily roster changes, audit pressure', 'LinkedIn guide: a clear opinion up top, no hashtags, gentle close'],
-        text: `Payroll compliance in aged care and early childhood isn't a back-office problem anymore. It's a people problem.
-
-When a carer is underpaid on a broken shift or a sleepover, the back pay is the easy part. The harder part is the trust you lose with someone who already gives so much to your residents or families.
-
-Most of the providers I work with aren't getting it wrong on purpose. They're working across awards and enterprise agreements, with rosters that change every day, on payroll systems that were never built for that.
-
-That's why we've partnered with Northwind Payroll. It applies the award rules straight from the roster, flags anything unusual before the pay run goes out, and keeps a clear record for audits.
-
-If you'd like a second set of eyes on how your pay rules are set up, I'm always happy to have a chat.`,
+    profile: 'Sydney HR consultancy for aged care and early childhood providers. Considered and caring, careful with compliance language.',
+    voice: "Written in Mel's voice: warm, measured and people-first",
+    signoff: 'Warm regards,\nMel',
+    li: "That's why we've partnered with Northwind Compliance. It keeps policies, staff training, incidents and risks in one place, reminds people before anything lapses, and gives you a clear record when the regulator or an assessor comes to visit.",
+    email: "We've partnered with Northwind Compliance, which brings policies, staff training, incident reporting and your risk register into one place. It flags training and certifications before they lapse, and gives you a clear, audit-ready record without the late nights.",
+    point: 'Northwind keeps policies, training, incidents and risks in one place, flags anything about to lapse, and gives you a clear record for assessments.',
+    objections: [
+      ["If they're worried about change fatigue", '"We\'d start with one area, usually training records, and we\'ll support your team through it so it doesn\'t land on top of everything else."'],
+      ['If they ask whether it covers their standards', '"It comes with templates mapped to the standards you\'re assessed against, and we\'d tailor them to your service together."'],
+    ],
+    segments: [
+      {
+        id: 'aged', label: 'Aged care providers', added: "An assessor visit flagged gaps in a provider's training records",
+        why: 'Aged care ICP guide: the new Act and strengthened standards have raised the evidence bar',
+        li: "Aged care providers are carrying more compliance than ever, and most of it lands on people who'd rather be with residents.\n\nOne of the providers I work with had an assessor visit recently. The care was excellent. What came up was paperwork: training records spread across three systems, and a couple of certifications that had quietly expired.\n\nNobody was cutting corners. They just didn't have one place to see it all.",
+        to: 'Andrew',
+        context: "I hope the end of the year is going smoothly across the homes.\n\nSince the assessor visit, I've been thinking about the point your team raised on keeping training records and certifications up to date. With the new Aged Care Act and the strengthened standards, it's one of the areas where we're seeing the most pressure on providers.",
+        subject: { meeting: 'Before your next assessment', event: 'Invitation: aged care compliance roundtable' },
+        when: 'During a compliance review, after an assessor visit, or when a provider is opening a new home.',
+        question: 'If an assessor arrived tomorrow, how quickly could you show them that every staff member\'s training is current?',
       },
-      email: {
-        title: 'Customer email', added: 'Andrew, CEO of a four-centre childcare provider, raised educator pay at a recent workshop',
-        why: ['Follows up a real workshop, so the ask feels earned', 'Joint offer: People First runs the session, Northwind supports', 'Email guide: warm, measured tone for a CEO, no pressure in the ask'],
-        text: `Subject: A quick check before the next pay run
-
-Hi Andrew,
-
-I hope the end of the year is going smoothly across the centres.
-
-Since our workshop, I've been thinking about the point your team raised on educator pay and the latest award increases. It's one of the areas where we're seeing the most risk for providers at the moment, mostly because the rules are complex and rosters change so often.
-
-We've partnered with Northwind Payroll, which applies the award rules directly from the roster and flags unusual pays for review before they're processed. For a provider your size it also gives you a clear audit trail if questions ever come up.
-
-Would you be open to a short session in January where we walk through your current setup together? There's no obligation, and you'll come away with a clearer picture either way.
-
-Warm regards,
-Mel`,
+      {
+        id: 'ece', label: 'Early childhood providers', added: 'A centre director tracks educator certifications in a spreadsheet on Sunday nights',
+        why: 'Early childhood ICP guide: educator certifications and child safety training carry the most risk',
+        li: "Ask any centre director what keeps them up at night and compliance comes up fast.\n\nFirst aid, child protection training, working with children checks, each with its own expiry date, for every educator, across every room. One director told me last week it all lives in a spreadsheet she updates on Sunday nights.\n\nShe's doing an incredible job. She just shouldn't have to do it that way.",
+        to: 'Priya',
+        context: "I hope the end of year concerts have been as chaotic and lovely as ever.\n\nYou mentioned last week that educator certifications are tracked in a spreadsheet you update on the weekend. I hear that from a lot of directors, and with child safety expectations rising, it's one of the areas where a missed date really matters.",
+        subject: { meeting: 'Getting your Sunday nights back', event: 'Invitation: a morning for centre directors' },
+        when: 'During a compliance review, when a director mentions certifications, or when a provider is opening a new centre.',
+        question: "How do you keep track of every educator's first aid and child protection training at the moment?",
       },
-      talk: {
-        title: 'Talk track', added: 'Used in compliance reviews and when a provider opens a new site',
-        why: ['Leads with care for staff, which is how Mel talks about compliance', 'Handles change fatigue, the biggest blocker in this sector', 'Talk track guide: acknowledge first, then one clear point'],
-        text: `When to bring it up
-During a compliance review, after an underpayment issue, or when a provider is opening a new centre or facility.
-
-Open with a question
-"When the last award increase came through, how confident were you that every pay rule was updated in time?"
-
-Acknowledge first
-Most providers are doing their best with very complex awards. Lead with looking after staff, not with penalties.
-
-The one point to land
-Northwind applies the award from the roster, flags anything unusual before pays go out, and keeps the record you need if you're ever audited.
-
-If they're worried about change fatigue
-"Northwind runs a pay alongside your current system first, and we'll support your team through the change so it doesn't land on top of everything else."
-
-If they ask about enterprise agreements
-"It handles EAs as well as modern awards. We'd map yours together during setup."
-
-Next step
-Suggest a joint session with Northwind's implementation lead.`,
+    ],
+    goals: {
+      meeting: {
+        li: "If you'd like a second set of eyes on how your records are set up, I'm always happy to have a chat.",
+        email: "Would you be open to a short session in January where we walk through your current setup together? There's no obligation, and you'll come away with a clearer picture either way.",
+        talk: "Suggest a joint session with Northwind's implementation lead to walk through their current setup.",
+      },
+      event: {
+        li: "We're hosting a small roundtable in Sydney in February for providers working through this. If you'd like to join us, send me a message and I'll share the details.",
+        email: "We're hosting a small roundtable in Sydney in February with the Northwind team, for providers working through exactly this. I'd love you to join us, and you're welcome to bring your quality lead.",
+        talk: 'Invite them to the February roundtable, and suggest they bring their quality or compliance lead.',
+      },
+    },
+  },
+  {
+    id: 'broker', label: 'Insurance broker', name: 'Harbour Risk & Insurance',
+    profile: 'Geelong insurance broker for construction, trades and manufacturing businesses. Practical, down to earth, plain English about risk.',
+    voice: "Written in Dave's voice: practical, plain English, no jargon",
+    signoff: 'Cheers,\nDave',
+    li: "So we've started pointing clients to Northwind Compliance. Inductions, toolbox talks, incident reports and safety documents all live in one place on a phone, it reminds people when tickets and training are due, and the records are there when an inspector or insurer asks.",
+    email: "We've partnered with Northwind Compliance, which puts inductions, toolbox talks, incident reports and safety documents in one place your team can use from their phones. It reminds you when tickets and training are due, and gives you a clear record when an inspector or insurer asks.",
+    point: 'Northwind gets safety records off paper and onto phones, reminds people when tickets lapse, and has the evidence ready when an inspector or insurer asks.',
+    objections: [
+      ["If they say the crew won't use an app", '"It\'s built for site crews. Sign-ins and toolbox talks take a minute on a phone, and Northwind helps get everyone set up."'],
+      ['If they ask whether it will lower their premium', '"I can\'t promise that, but good records make claims and renewals a lot smoother, and underwriters notice."'],
+    ],
+    segments: [
+      {
+        id: 'build', label: 'Construction and trades', added: "A builder's claim was slowed down by missing toolbox talk records",
+        why: 'Construction ICP guide: paper on site, lots of subcontractors, WHS evidence after incidents',
+        li: "A builder we look after had a sub hurt on site a few months back. Nothing life changing, thankfully.\n\nThe claim took weeks longer than it should have, and not because of the injury. The toolbox talk records were in a ute somewhere, the induction form was half filled out, and nobody could find the latest safe work method statement.\n\nGood operators lose time and money this way every day.",
+        to: 'Gav',
+        context: "Hope you get a decent break over Christmas, you've earned it.\n\nAfter the claim earlier in the year, you said the hardest part was tracking down the toolbox talk records and the sub's induction. It's the most common thing we see slow claims down on construction jobs.",
+        subject: { meeting: 'Getting the paperwork off the dashboard', event: 'Toolbox session in January' },
+        when: 'At renewal, after any incident or claim, or when a client picks up a bigger contract with tighter safety requirements.',
+        question: 'If something happened on site tomorrow, how quickly could you find the induction and the last toolbox talk?',
+      },
+      {
+        id: 'mfg', label: 'Manufacturing', added: "A manufacturer is preparing for a major retailer's supplier audit",
+        why: 'Manufacturing ICP guide: customer supplier audits and psychosocial hazards are on the rise',
+        li: "More of our manufacturing clients are being audited by their own customers.\n\nOne of them supplies a big national retailer, and this year's supplier audit went well past quality. Training records, the incident register, how they manage psychosocial hazards, the lot.\n\nThey had most of it. It just lived in four different places and in one person's head.",
+        to: 'Leanne',
+        context: "Hope the shutdown is coming together nicely.\n\nYou mentioned the retailer's supplier audit is coming up in March, and that pulling together training records and the incident register was the part you were dreading. We're seeing more customers ask for that level of detail.",
+        subject: { meeting: 'Ready for the March audit', event: 'Supplier audit workshop in February' },
+        when: 'At renewal, when a client mentions a customer or supplier audit, or after a near miss.',
+        question: 'When your customers audit you, how long does it take to pull the safety and training records together?',
+      },
+    ],
+    goals: {
+      meeting: {
+        li: "If that sounds a bit close to home, give me a call or send me a message and I'll show you how it works.",
+        email: "Would it be worth half an hour in January to have a look? I'll come along so we can talk through how it fits with your cover too.",
+        talk: 'Offer a half-hour look with Northwind, with you there to tie it back to their cover.',
+      },
+      event: {
+        li: "We're running a short session in Geelong in January with the Northwind team on keeping site records tight. Send me a message if you'd like to come along.",
+        email: "We're running a short session in Geelong in January with the Northwind team on exactly this. Would you like me to put you down, along with whoever looks after safety on your team?",
+        talk: 'Invite them and whoever looks after safety to the January session in Geelong.',
       },
     },
   },

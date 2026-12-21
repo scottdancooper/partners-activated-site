@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
 // A demo of the partner marketing AI toolkit, using a made-up vendor and made-up partners.
 // Outputs are pre-written examples of what the toolkit produces, so the page works without calling a model.
-import { demoPartners as partners } from '../data/toolkit-demo';
+import { demoPartners as partners, goals, assetWhy } from '../data/toolkit-demo';
 const assets = [
   { id: 'li', label: 'LinkedIn post' },
   { id: 'email', label: 'Customer email' },
@@ -22,13 +22,21 @@ const assets = [
     <div class="container">
       <span class="eyebrow">How it works for partners</span>
       <h2>Partners log in, pick a campaign and go.</h2>
-      <p class="muted">Try it below. This example uses a made-up payroll software company, Northwind Payroll, and three made-up partners, each with their own customers and voice. Partners add the detail only they know, like a recent client conversation, and the toolkit does the rest. With clients, it's set up on your real positioning, product and partners.</p>
+      <p class="muted">Try it below. This example uses a made-up compliance software company, Northwind Compliance, and three made-up partners, each with their own customers and voice. Partners pick the customer segment and the outcome they're after, add the detail only they know, like a recent client conversation, and the toolkit does the rest. With clients, it's set up on your real positioning, product and partners.</p>
 
       <div class="demo">
         <div class="controls">
           <fieldset>
             <legend>Partner</legend>
             {partners.map((p, i) => (<label class="chip"><input type="radio" name="partner" value={p.id} checked={i === 0} /><span>{p.label}</span></label>))}
+          </fieldset>
+          <fieldset id="segs">
+            <legend>Customer segment</legend>
+            {partners.map((p, pi) => p.segments.map((sg, i) => (<label class="chip" data-partner={p.id} hidden={pi !== 0}><input type="radio" name="segment" value={sg.id} checked={pi === 0 && i === 0} /><span>{sg.label}</span></label>)))}
+          </fieldset>
+          <fieldset>
+            <legend>Goal</legend>
+            {goals.map((g, i) => (<label class="chip"><input type="radio" name="goal" value={g.id} checked={i === 0} /><span>{g.label}</span></label>))}
           </fieldset>
           <fieldset>
             <legend>Asset</legend>
@@ -38,24 +46,24 @@ const assets = [
             <p class="label">Partner profile</p>
             <p id="profile"></p>
           </div>
-          <div class="inputs">
-            <p class="label">What the toolkit is set up with</p>
-            <ul>
-              <li>Northwind's positioning, joint offer and approved claims</li>
-              <li>The product, how it's priced and how switching works</li>
-              <li>Each partner's customers, voice and brand, from their website</li>
-              <li>Industry and ICP guides for the segments partners sell into</li>
-              <li>Writing guides for email, LinkedIn and talk tracks that work in 2026</li>
-            </ul>
-          </div>
         </div>
         <div class="output">
-          <div class="out-head"><span class="pair"><i></i></span><span id="out-title">LinkedIn post</span><span class="tag" id="out-partner">Harbour Accounting</span></div>
+          <div class="out-head"><span class="pair"><i></i></span><span id="out-title">LinkedIn post</span><span class="tag" id="out-partner"></span></div>
           <p class="added"><strong>Partner added:</strong> <span id="added"></span></p>
           <div id="out" class="out-body"></div>
           <div class="why"><p class="label">Why it reads this way</p><ul id="why"></ul></div>
           <p class="note">Example output, generated live for each partner. Partners review and edit it, then copy it out to send from their own email, LinkedIn or event invites.</p>
         </div>
+      </div>
+      <div class="inputs">
+        <p class="label">What the toolkit is set up with</p>
+        <ul class="input-grid">
+          <li><strong>Positioning and joint offer</strong><span>Northwind's positioning, the joint offer and approved claims</span></li>
+          <li><strong>The product</strong><span>What it does, how it's priced and how switching works</span></li>
+          <li><strong>Each partner</strong><span>Their customers, voice and brand, from their website</span></li>
+          <li><strong>Industry and ICP guides</strong><span>For each segment partners sell into</span></li>
+          <li><strong>Writing guides</strong><span>What works for email, LinkedIn and talk tracks in 2026</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -78,12 +86,12 @@ const assets = [
         <table>
           <thead><tr><th>Partner</th><th>Campaigns</th><th>Top asset</th><th>Top segment</th></tr></thead>
           <tbody>
-            <tr><td>Harbour Accounting</td><td>18</td><td>Customer email</td><td>Hospitality</td></tr>
-            <tr><td>Brightline IT</td><td>11</td><td>LinkedIn post</td><td>Construction</td></tr>
-            <tr><td>People First Advisory</td><td>9</td><td>Event invite</td><td>Healthcare</td></tr>
+            <tr><td>Harbour Risk &amp; Insurance</td><td>18</td><td>Customer email</td><td>Construction</td></tr>
+            <tr><td>Brightline IT</td><td>11</td><td>LinkedIn post</td><td>Allied health</td></tr>
+            <tr><td>People First Advisory</td><td>9</td><td>Event invite</td><td>Aged care</td></tr>
           </tbody>
         </table>
-        <p class="note">Illustrative numbers for the made-up Northwind Payroll example.</p>
+        <p class="note">Illustrative numbers for the made-up Northwind Compliance example.</p>
       </div>
     </div>
   </section>
@@ -106,24 +114,40 @@ const assets = [
   </section>
 </Base>
 
-<script define:vars={{ partners }}>
-  const out = document.getElementById('out');
-  const title = document.getElementById('out-title');
-  const tag = document.getElementById('out-partner');
-  const added = document.getElementById('added');
-  const why = document.getElementById('why');
-  const profile = document.getElementById('profile');
+<script define:vars={{ partners, goals, assetWhy }}>
+  const $ = (id) => document.getElementById(id);
+  const titles = { li: 'LinkedIn post', email: 'Customer email', talk: 'Talk track' };
+  const val = (n) => document.querySelector(`input[name="${n}"]:checked`).value;
+  function build(p, sg, g, a) {
+    const goal = p.goals[g];
+    if (a === 'li') return `${sg.li}\n\n${p.li}\n\n${goal.li}`;
+    if (a === 'email') return `Subject: ${sg.subject[g]}\n\nHi ${sg.to},\n\n${sg.context}\n\n${p.email}\n\n${goal.email}\n\n${p.signoff}`;
+    const obj = p.objections.map(([h, t]) => `${h}\n${t}`).join('\n\n');
+    return `When to bring it up\n${sg.when}\n\nOpen with a question\n"${sg.question}"\n\nThe one point to land\n${p.point}\n\n${obj}\n\nNext step\n${goal.talk}`;
+  }
+  function syncSegments(pid) {
+    let first = null, keep = false;
+    document.querySelectorAll('#segs label').forEach((l) => {
+      const on = l.dataset.partner === pid; l.hidden = !on;
+      const inp = l.querySelector('input');
+      if (on && !first) first = inp;
+      if (on && inp.checked) keep = true;
+      if (!on) inp.checked = false;
+    });
+    if (!keep && first) first.checked = true;
+  }
   function draw() {
-    const pid = document.querySelector('input[name="partner"]:checked').value;
-    const aid = document.querySelector('input[name="asset"]:checked').value;
-    const p = partners.find((x) => x.id === pid);
-    const o = p.outputs[aid];
-    title.textContent = o.title;
-    tag.textContent = p.name;
-    profile.textContent = p.profile;
-    added.textContent = o.added;
-    out.textContent = o.text;
-    why.replaceChildren(...o.why.map((w) => { const li = document.createElement('li'); li.textContent = w; return li; }));
+    const p = partners.find((x) => x.id === val('partner'));
+    syncSegments(p.id);
+    const sg = p.segments.find((x) => x.id === val('segment'));
+    const g = val('goal'), a = val('asset');
+    $('out-title').textContent = titles[a];
+    $('out-partner').textContent = p.name;
+    $('profile').textContent = p.profile;
+    $('added').textContent = sg.added;
+    $('out').textContent = build(p, sg, g, a);
+    const reasons = [p.voice, sg.why, goals.find((x) => x.id === g).why, assetWhy[a]];
+    $('why').replaceChildren(...reasons.map((w) => { const li = document.createElement('li'); li.textContent = w; return li; }));
   }
   document.querySelectorAll('.controls input').forEach((i) => i.addEventListener('change', draw));
   draw();
@@ -136,6 +160,7 @@ const assets = [
   fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   legend { font-size: .9rem; font-weight: 600; letter-spacing: .005em; color: var(--steel); margin-bottom: 10px; padding: 0; }
   .chip { cursor: pointer; }
+  .chip[hidden] { display: none; }
   .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .chip span { display: inline-block; padding: 8px 14px; border: 1.5px solid var(--silver); border-radius: 999px; font-weight: 500; font-size: .95rem; background: var(--white); }
   .chip input:checked + span { border-color: var(--midnight); background: var(--sun); }
@@ -146,9 +171,14 @@ const assets = [
   .added { margin: 0 0 16px; font-size: .92rem; background: var(--ice-tint); border-radius: 8px; padding: 8px 12px; }
   .why { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--silver); }
   .why ul { margin: 0; padding-left: 18px; font-size: .92rem; color: var(--slate); }
-  .inputs { background: var(--ice-tint); border-radius: var(--radius-lg); padding: 20px 24px; }
+  .inputs { background: var(--ice-tint); border-radius: var(--radius-lg); padding: 28px 32px; margin-top: 32px; }
   .inputs .label { font-size: .9rem; font-weight: 600; letter-spacing: .005em; color: var(--steel); margin-bottom: 8px; }
-  .inputs ul { margin: 0; padding-left: 18px; font-size: .95rem; }
+  .input-grid { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .input-grid li { border-top: 4px solid var(--sun); padding-top: 12px; }
+  .input-grid strong { display: block; margin-bottom: 4px; }
+  .input-grid span { color: var(--slate); font-size: .94rem; }
+  @media (max-width: 1020px) { .input-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .input-grid { grid-template-columns: 1fr; } }
   .output { background: var(--white); border: 1px solid var(--silver); border-radius: var(--radius-lg); padding: 28px 32px; border-top: 6px solid var(--sun); }
   .out-head { display: flex; align-items: center; gap: 12px; font-weight: 600; margin-bottom: 16px; flex-wrap: wrap; }
   .out-head .tag { margin-left: auto; }
