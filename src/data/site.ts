@@ -71,7 +71,7 @@ export const services = [
 
 // What a foundation sprint covers, over three months (Scott, 21/12/2026).
 export const sprintWeeks = [
-  { w: 'Month 1', title: 'The fit and the joint offer', text: 'We review your partner strategy, prioritise the partners worth backing and understand how you fit with each of them, then shape the joint offer and partner value proposition.' },
-  { w: 'Month 2', title: 'Build the tools', text: 'We build the partner marketing assets and set up the Partner Marketing AI Toolkit on your positioning, with logins for your team and your partners.' },
-  { w: 'Month 3', title: 'Roll it out with partners', text: 'We roll it out with your focus partners, get the first campaigns running so they activate their networks, and hand over a 90-day plan your team can keep running.' },
+  { w: 'Month 1', steps: 'Steps 01 and 02', title: 'The fit and the joint offer', text: 'We review your partner strategy, prioritise the partners worth backing and understand how you fit with each of them, then shape the joint offer and partner value proposition.' },
+  { w: 'Month 2', steps: 'Step 03', title: 'Build the tools', text: 'We build the partner marketing assets and set up the Partner Marketing AI Toolkit on your positioning, with logins for your team and your partners.' },
+  { w: 'Month 3', steps: 'Step 04', title: 'Roll it out with partners', text: 'We roll it out with your focus partners, get the first campaigns running so they activate their networks, and hand over a 90-day plan your team can keep running.' },
 ];

@@ -18,9 +18,9 @@ const photos: Record<string, { src: string; alt: string; caption: string }> = {
 };
 // Six-month activation program in three phases: stood up, activated, firing (draft, Scott to confirm).
 const twt = [
-  { w: 'Months 1 and 2', title: 'Stood up', text: 'Joint marketing plans agreed with your focus partners, the partner newsletter running and the first campaigns out the door.' },
-  { w: 'Months 3 and 4', title: 'Activated', text: 'Co-marketing, joint webinars and events under way, and partners using the toolkit to take the joint offer to their customers.' },
-  { w: 'Months 5 and 6', title: 'Firing', text: "We double down on what's working and the partners who are stepping up, and leave your team with a plan to keep it going." },
+  { w: 'Months 1 and 2', steps: 'Steps 02 to 04', title: 'Stood up', text: 'Joint marketing plans agreed with your focus partners, the partner newsletter running and the first campaigns out the door.' },
+  { w: 'Months 3 and 4', steps: 'Step 04', title: 'Activated', text: 'Co-marketing, joint webinars and events under way, and partners using the toolkit to take the joint offer to their customers.' },
+  { w: 'Months 5 and 6', steps: 'Step 04 and the outcome', title: 'Firing', text: "We double down on what's working and the partners who are stepping up, and leave your team with a plan to keep it going." },
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
@@ -85,10 +85,10 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
       </div>
       {(s.id === 'sprint' || s.id === 'activation') && (
         <div class="container">
-          <p class="label phase-label">{s.id === 'sprint' ? 'Month by month' : 'How the six months run'}</p>
+          <p class="label phase-label">{s.id === 'sprint' ? 'How we deliver it, month by month' : 'How we deliver it over six months'}<span class="muted"> · steps refer to our operating process above</span></p>
           <ol class="phases">
             {(s.id === 'sprint' ? sprintWeeks : twt).map((w) => (
-              <li><span class="node" aria-hidden="true"></span><span class="w">{w.w}</span><h3>{w.title}</h3><p class="muted">{w.text}</p></li>
+              <li><div class="seg"><span>{w.w}</span></div><span class="steps">{w.steps}</span><h3>{w.title}</h3><p class="muted">{w.text}</p></li>
             ))}
           </ol>
           <div class="callout get">
@@ -161,16 +161,19 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   @media (max-width: 1020px) { .weeks { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .weeks { grid-template-columns: 1fr; } }
   .phase-label { margin-top: 56px; }
-  .phases { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
-  .phases::before { content: ''; position: absolute; top: 13px; left: 14px; right: calc((100% - 64px) / 3 - 14px); height: 3px; background: var(--midnight); }
+  .phases { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px; }
+  .phases li { padding-right: 26px; }
+  .seg { background: var(--ice); padding: 12px 18px; margin: 0 -26px 18px 0; font-weight: 700; font-size: .95rem; }
+  .phases li:first-child .seg { border-radius: 10px 0 0 10px; }
+  .phases li:last-child .seg { border-radius: 0 10px 10px 0; background: var(--sun); }
+  .steps { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--steel); background: var(--white); border: 1px solid var(--silver); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
+  .phase-label .muted { font-weight: 400; }
   .phases li { position: relative; }
-  .phases .node { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--midnight); margin-bottom: 18px; position: relative; }
-  .phases li:last-child .node { background: var(--sun); box-shadow: inset 0 0 0 3px var(--midnight); }
   .phases h3 { font-size: 1.2rem; margin-bottom: .35em; }
   .phases p { margin: 0; font-size: .97rem; }
   .get { margin-top: 48px; }
   .two-col { grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 16px; }
   .two-col li { break-inside: avoid; }
-  @media (max-width: 820px) { .phases { grid-template-columns: 1fr; gap: 24px; } .phases::before { top: 14px; bottom: 14px; left: 13px; right: auto; width: 3px; height: auto; } .phases li { padding-left: 48px; } .phases .node { position: absolute; left: 0; top: 0; } .two-col { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) { .phases { grid-template-columns: 1fr; gap: 24px; } .phases li { padding-right: 0; } .seg { margin-right: 0; border-radius: 10px !important; } .two-col { grid-template-columns: 1fr; } }
   .get .eyebrow { color: var(--midnight); }
 </style>
