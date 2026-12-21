@@ -6,7 +6,7 @@ export type Testimonial = { name: string; role?: string; company: string; quote:
 export const testimonials: Testimonial[] = [
   {
     name: 'Gordon Starkey', role: 'Former CRO', company: 'ELMO Software', logo: '/logos/elmo.svg', logoH: 20, context: 'Hockey Stick Advisory engagement',
-    quote: 'ELMO engaged the Hockey stick team to refine and curate our partnership strategy… ELMO is confident that we can grow with and through our partners.',
+    quote: 'They worked effectively across our teams to ensure we had a market ready plan… and then provided partner marketing services to enable existing partners to sell ELMO more effectively.',
   },
   {
     name: 'Guy Yunghanns', role: 'Founder and CEO', company: 'Qbox', logo: '/logos/qbox.png', logoH: 34, context: 'Hockey Stick Advisory engagement',
