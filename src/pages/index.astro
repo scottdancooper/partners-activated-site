@@ -17,7 +17,8 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
       <div>
         <span class="eyebrow">Partner marketing for B2B tech companies</span>
         <h1>Signed the partners, but the revenue <span class="hl">isn't landing yet?</span></h1>
-        <p class="lead">It's one of the most common things we hear from founders. Everyone was keen when the agreements were signed, but a few months on your partners still aren't sure what you do, how it fits with what they sell, or how to bring it up with their customers. We help you fix that, so partners activate their network faster and the revenue shows up on both sides, whether that's new business, faster sales cycles or customers who stay longer.</p>
+        <p class="lead">It's one of the most common things we hear from founders. Everyone was keen when the agreements were signed, but a few months on your partners still aren't sure what you do, how it fits with what they sell, or how to bring it up with their customers. </p>
+        <p class="lead">We help you fix that, so partners activate their network faster and the revenue shows up on both sides, whether that's new business, faster sales cycles or customers who stay longer.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact">{site.cta}</a>
           <a class="btn btn--secondary" href="/how-we-work">See how we work</a>
@@ -36,7 +37,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
     <div class="container">
       <span class="eyebrow">Sound familiar?</span>
       <h2>The partner problems founders bring to us most.</h2>
-      <p class="lead muted">Partners look like a great way to grow after a raise, and they are, but it's really common for a program to stall once the launch buzz wears off. This is what we hear most, and what we fix together.</p>
+      <p class="lead muted">Partners are a great way to set your company up for exponential growth, and to build defensibility in an AI era. But it's really common for a program to stall once partners are launched and the initial buzz wears off. That's what we're here to help fix, so partners keep driving revenue for you and their own business and you grow together.</p>
       <div class="pains">
         {pains.map((p) => (
           <div class="pain">
@@ -68,7 +69,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   <section class="section section--tint">
     <div class="container">
       <span class="eyebrow">How we get partners activated</span>
-      <h2>Partners get behind what they understand and can see working for them.</h2>
+      <h2>Partners get behind what they understand, and what will help them hit their own targets.</h2>
       <p class="lead">Most partner programs get stuck because partners are left to work it out on their own. We take them through the whole journey, from understanding how you fit their business through to campaigns they can run in their own name.</p>
       <Journey />
     </div>
@@ -79,8 +80,8 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
       <div class="help-head">
         <div>
           <span class="eyebrow">How we can help</span>
-          <h2>Three ways to work with us, depending on where your program is at.</h2>
-          <p class="muted">Every engagement starts with a conversation about your partners and what you need from them, and you'll be working with Scott from the first call.</p>
+          <h2>Three ways to work with us, depending on where your program is sitting right now.</h2>
+          <p class="muted">Every engagement starts with a conversation about your partners and what you need from them, and you'll be working with Scott from the very first call.</p>
         </div>
         <img src="/images/scott-seated.jpg" alt="Scott Daniel Cooper" width="1600" height="1067" loading="lazy" />
       </div>
@@ -103,14 +104,14 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
     <div class="container grid-2 tools">
       <a class="tool no-hl" href="/how-we-work#prioritise">
         <span class="eyebrow">Know where to focus and how to position</span>
-        <h3>Prioritise the partners worth backing, with the right message</h3>
-        <p>Not every partner deserves the same time and budget. We use a proven framework to work out which partners are most likely to bring in revenue, which ones to develop and which to keep light, then shape the message for each so your effort goes where it pays off.</p>
+        <h3>Prioritise the partners worth backing, with the right message delivered through partner marketing</h3>
+        <p>Not every partner deserves the same time and budget. We use a proven framework to work out which partners are most likely to bring in revenue, what partner marketing needs to be built around them and how to keep developing them, then shape the message so your effort goes where it pays off.</p>
         <span class="link">How we prioritise partners</span>
       </a>
       <a class="tool no-hl" href="/ai-toolkit">
         <span class="eyebrow">Get your partners activated</span>
         <h3>The Partner Marketing AI Toolkit</h3>
-        <p>A live AI tool you give your partners so they can drive revenue. Partners log in, generate campaigns in minutes and copy them straight into their own email or LinkedIn, and you see which partners are creating which campaigns, and for which customer segments.</p>
+        <p>An AI tool built specifically for your company, that you give to your partners so they can drive revenue. Your partners log in to generate campaigns and copy them out in minutes, and you log in to see the partner activity it's generating, with the tracking in place so you have full visibility.</p>
         <span class="link">See the toolkit</span>
       </a>
     </div>
@@ -118,9 +119,9 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
 
   <section class="section">
     <div class="container">
-      <span class="eyebrow">What partner leaders are saying</span>
-      <h2>From partnership work Scott has led.</h2>
-      <p class="muted intro">Including partner strategy and partner marketing work Scott led at Hockey Stick Advisory.</p>
+      <span class="eyebrow">What our clients are saying</span>
+      <h2>From partner marketing work Scott and his team have led.</h2>
+      <p class="muted intro">Including work Scott led at Hockey Stick Advisory.</p>
       <div class="grid-3 quotes">
         {testimonials.map((t) => <Quote t={t} />)}
       </div>
@@ -185,7 +186,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   .pain { background: var(--white); border: 1px solid var(--silver); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
   .pain h3 { font-size: 1.2rem; margin: 0; line-height: 1.3; }
   .pain p { margin: 0; color: var(--slate); font-size: .98rem; }
-  .fix { display: flex; align-items: center; gap: 8px; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin-bottom: 6px; }
+  .fix { display: flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; letter-spacing: .005em; color: var(--steel); margin-bottom: 6px; }
   .fix::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 1.5px var(--midnight); }
   @media (max-width: 960px) { .pains { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .pains { grid-template-columns: 1fr; } }
@@ -209,7 +210,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
   .help-head img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-lg); box-shadow: 18px 18px 0 var(--ice); }
   @media (max-width: 860px) { .help-head { grid-template-columns: 1fr; } }
   .svc { display: flex; flex-direction: column; align-items: flex-start; }
-  .svc .step { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin-bottom: 10px; }
+  .svc .step { font-size: .9rem; font-weight: 600; letter-spacing: .005em; color: var(--steel); margin-bottom: 10px; }
   .svc .problem { font-weight: 600; }
   .svc .len { font-weight: 600; font-size: .95rem; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--silver); width: 100%; }
 
