@@ -4,11 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
 // A demo of the partner marketing AI toolkit, using a made-up vendor and made-up partners.
 // Outputs are pre-written examples of what the toolkit produces, so the page works without calling a model.
-const partners = [
-  { id: 'acc', label: 'Accounting firm', name: 'Harbour Accounting', who: 'small business clients', pain: 'end-of-month payroll headaches', person: 'Priya', role: 'Partner, Harbour Accounting' },
-  { id: 'msp', label: 'IT services provider', name: 'Brightline IT', who: 'growing businesses', pain: 'messy HR and payroll systems that don’t talk to each other', person: 'Tom', role: 'Director, Brightline IT' },
-  { id: 'hr', label: 'HR consultancy', name: 'People First Advisory', who: 'clients with 20 to 200 staff', pain: 'compliance risk and payroll errors every time an award changes', person: 'Mel', role: 'Principal, People First Advisory' },
-];
+import { demoPartners as partners } from '../data/toolkit-demo';
 const assets = [
   { id: 'li', label: 'LinkedIn post' },
   { id: 'email', label: 'Customer email' },
@@ -26,7 +22,7 @@ const assets = [
     <div class="container">
       <span class="eyebrow">How it works for partners</span>
       <h2>Partners log in, pick a campaign and go.</h2>
-      <p class="muted">Try it below. This example uses a made-up payroll software company, Northwind Payroll, and three made-up partners. With clients, the toolkit is set up on your real positioning, customers and partners.</p>
+      <p class="muted">Try it below. This example uses a made-up payroll software company, Northwind Payroll, and three made-up partners, each with their own customers and voice. Partners add the detail only they know, like a recent client conversation, and the toolkit does the rest. With clients, it's set up on your real positioning, product and partners.</p>
 
       <div class="demo">
         <div class="controls">
@@ -38,18 +34,26 @@ const assets = [
             <legend>Asset</legend>
             {assets.map((a, i) => (<label class="chip"><input type="radio" name="asset" value={a.id} checked={i === 0} /><span>{a.label}</span></label>))}
           </fieldset>
+          <div class="profile">
+            <p class="label">Partner profile</p>
+            <p id="profile"></p>
+          </div>
           <div class="inputs">
-            <p class="label">What the toolkit already knows</p>
+            <p class="label">What the toolkit is set up with</p>
             <ul>
-              <li>Northwind's positioning and joint offer</li>
-              <li>The partner's customers and their voice</li>
-              <li>Your brand rules and approved claims</li>
+              <li>Northwind's positioning, joint offer and approved claims</li>
+              <li>The product, how it's priced and how switching works</li>
+              <li>Each partner's customers, voice and brand, from their website</li>
+              <li>Industry and ICP guides for the segments partners sell into</li>
+              <li>Writing guides for email, LinkedIn and talk tracks that work in 2026</li>
             </ul>
           </div>
         </div>
         <div class="output">
           <div class="out-head"><span class="pair"><i></i></span><span id="out-title">LinkedIn post</span><span class="tag" id="out-partner">Harbour Accounting</span></div>
+          <p class="added"><strong>Partner added:</strong> <span id="added"></span></p>
           <div id="out" class="out-body"></div>
+          <div class="why"><p class="label">Why it reads this way</p><ul id="why"></ul></div>
           <p class="note">Example output, generated live for each partner. Partners review and edit it, then copy it out to send from their own email, LinkedIn or event invites.</p>
         </div>
       </div>
@@ -103,22 +107,23 @@ const assets = [
 </Base>
 
 <script define:vars={{ partners }}>
-  const T = {
-    li: (p) => `We see it all the time with our ${p.who}: ${p.pain}.\n\nThat's why we've teamed up with Northwind Payroll. It runs pay, super and leave in one place, and it plugs straight into the systems our clients already use, so there's a lot less double handling at the end of each month.\n\nWe've already helped a few clients make the switch, and the feedback has been great. If payroll is taking up more of your week than it should, send me a message and we can have a quick chat about whether it's a fit.\n\n#payroll #smallbusiness`,
-    email: (p) => `Subject: A quicker way to handle payroll\n\nHi [first name],\n\nHope you're having a good week. I wanted to flag something that's been helping a lot of our ${p.who} lately.\n\nWe've partnered with Northwind Payroll to help with ${p.pain}. It brings pay, super and leave into one place and connects to the tools you already use, so month end is a lot simpler.\n\nIf it sounds useful, I'm happy to set up a quick 20-minute walkthrough with the Northwind team, and I'll join too so we can look at how it would fit with your setup.\n\nLet me know what you think.\n\n${p.person}\n${p.role}`,
-    talk: (p) => `When to bring it up\nWhen a client mentions ${p.pain}, or they're growing past a few staff.\n\nWhat to say\n"A lot of our ${p.who} have been in the same spot. We've partnered with Northwind Payroll because it puts pay, super and leave in one place and connects to what you already use. Would it help if I set up a quick look?"\n\nIf they ask about cost\n"It depends on headcount, so the easiest thing is a short call with Northwind and they'll give you an exact number."\n\nNext step\nBook a 20-minute walkthrough and log the referral in the partner portal so it's tracked.`,
-  };
   const out = document.getElementById('out');
   const title = document.getElementById('out-title');
   const tag = document.getElementById('out-partner');
-  const labels = { li: 'LinkedIn post', email: 'Customer email', talk: 'Talk track' };
+  const added = document.getElementById('added');
+  const why = document.getElementById('why');
+  const profile = document.getElementById('profile');
   function draw() {
     const pid = document.querySelector('input[name="partner"]:checked').value;
     const aid = document.querySelector('input[name="asset"]:checked').value;
     const p = partners.find((x) => x.id === pid);
-    title.textContent = labels[aid];
+    const o = p.outputs[aid];
+    title.textContent = o.title;
     tag.textContent = p.name;
-    out.textContent = T[aid](p);
+    profile.textContent = p.profile;
+    added.textContent = o.added;
+    out.textContent = o.text;
+    why.replaceChildren(...o.why.map((w) => { const li = document.createElement('li'); li.textContent = w; return li; }));
   }
   document.querySelectorAll('.controls input').forEach((i) => i.addEventListener('change', draw));
   draw();
@@ -135,6 +140,12 @@ const assets = [
   .chip span { display: inline-block; padding: 8px 14px; border: 1.5px solid var(--silver); border-radius: 999px; font-weight: 500; font-size: .95rem; background: var(--white); }
   .chip input:checked + span { border-color: var(--midnight); background: var(--sun); }
   .chip input:focus-visible + span { outline: 2px solid var(--midnight); outline-offset: 2px; }
+  .profile { border-left: 4px solid var(--sun); padding: 4px 0 4px 16px; }
+  .profile p { margin: 0; font-size: .95rem; }
+  .profile .label, .why .label { font-size: .9rem; font-weight: 600; color: var(--steel); margin-bottom: 6px; }
+  .added { margin: 0 0 16px; font-size: .92rem; background: var(--ice-tint); border-radius: 8px; padding: 8px 12px; }
+  .why { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--silver); }
+  .why ul { margin: 0; padding-left: 18px; font-size: .92rem; color: var(--slate); }
   .inputs { background: var(--ice-tint); border-radius: var(--radius-lg); padding: 20px 24px; }
   .inputs .label { font-size: .9rem; font-weight: 600; letter-spacing: .005em; color: var(--steel); margin-bottom: 8px; }
   .inputs ul { margin: 0; padding-left: 18px; font-size: .95rem; }
