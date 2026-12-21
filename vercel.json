@@ -1,6 +1,15 @@
 {
   "framework": "astro",
   "redirects": [
-    { "source": "/partner-scorecard", "destination": "/how-we-work#prioritise", "permanent": false }
+    {
+      "source": "/partner-scorecard",
+      "destination": "/how-we-work#prioritise",
+      "permanent": false
+    },
+    {
+      "source": "/ai-toolkit",
+      "destination": "/partner-marketing-ai-toolkit",
+      "permanent": true
+    }
   ]
 }

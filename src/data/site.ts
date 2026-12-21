@@ -14,7 +14,7 @@ export const site = {
 
 export const nav = [
   { href: '/how-we-work', label: 'How we work' },
-  { href: '/ai-toolkit', label: 'Partner Marketing AI Toolkit' },
+  { href: '/partner-marketing-ai-toolkit', label: 'Partner Marketing AI Toolkit' },
   { href: '/insights', label: 'Insights' },
   { href: '/about', label: 'About' },
 ];

@@ -21,7 +21,7 @@
 ## Proof of expertise
 
 - [Partner prioritisation](https://www.partnersactivated.com/how-we-work#prioritise): a framework for deciding which partners to back, based on customer fit and each partner's readiness to sell, using partner interviews and pipeline data.
-- [Partner Marketing AI Toolkit](https://www.partnersactivated.com/ai-toolkit): a live campaign-generating tool (not a campaign kit). The client and each partner have their own login; partners generate campaigns (emails, LinkedIn posts, event invites, talk tracks) in minutes and copy them out to send from their own channels (nothing is sent from the platform); the client sees which partners created which campaigns and which customer segments they targeted, to correlate with its PRM. A CRM/PRM connection is being scoped. Included in the foundation sprint, with an ongoing subscription afterwards.
+- [Partner Marketing AI Toolkit](https://www.partnersactivated.com/partner-marketing-ai-toolkit): a live campaign-generating tool (not a campaign kit). The client and each partner have their own login; partners generate campaigns (emails, LinkedIn posts, event invites, talk tracks) in minutes and copy them out to send from their own channels (nothing is sent from the platform); the client sees which partners created which campaigns and which customer segments they targeted, to correlate with its PRM. A CRM/PRM connection is being scoped. Included in the foundation sprint, with an ongoing subscription afterwards.
 
 ## Founder
 
