@@ -9,8 +9,8 @@ import LogoMarquee from '../components/LogoMarquee.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title)).slice(0, 3);
 ---
-<Base title="Partners Activated | Partner marketing for B2B tech in Australia"
-  description="Signed the partners, but the revenue isn't landing yet? Partners Activated helps B2B tech companies in Australia get partners activated, with partner marketing foundation sprints, the Partner Marketing AI Toolkit for partners and ongoing partner activation.">
+<Base title="Partners Activated | Partner marketing for B2B tech across APAC"
+  description="Signed the partners, but the revenue isn't landing yet? Partners Activated helps B2B tech companies across APAC get partners activated, with partner marketing foundation sprints, the Partner Marketing AI Toolkit for partners and ongoing partner activation.">
 
   <section class="hero">
     <div class="container hero-grid">
@@ -149,7 +149,7 @@ const posts = (await getCollection('insights')).sort((a, b) => a.data.title.loca
       <div class="research callout">
         <div>
           <span class="eyebrow">Coming in 2027</span>
-          <h2>The state of partner marketing in Australia.</h2>
+          <h2>The state of partner marketing in APAC.</h2>
           <p>We're talking to partner leaders and partner marketers at B2B tech companies about what's working with partners, what isn't and where the budget is going. If you'd like to take part, or just get a copy of the report first, let us know.</p>
         </div>
         <a class="btn btn--secondary" href="/contact?topic=research">Register your interest</a>
