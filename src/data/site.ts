@@ -46,7 +46,7 @@ export const services = [
     name: 'Partner marketing strategy review',
     problem: "Partners aren't delivering what you hoped, and it's hard to tell whether it's the strategy, the partners or the marketing behind it.",
     summary: "A 30-minute call where we go through your partner strategy together, look at which partners are worth backing and talk through what we'd fix first.",
-    length: '30 minutes, no cost',
+    length: '30 minutes',
     href: '/contact',
   },
   {

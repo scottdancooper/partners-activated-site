@@ -54,6 +54,7 @@ p { margin: 0 0 1em; }
   color: var(--steel); margin-bottom: 1rem; display: inline-block;
 }
 .lead { font-size: 1.2rem; line-height: 1.55; max-width: 38em; }
+.lead--wide { max-width: none; }
 .muted { color: var(--slate); }
 .prose { max-width: 42em; }
 
