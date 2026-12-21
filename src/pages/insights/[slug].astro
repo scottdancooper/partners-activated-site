@@ -10,6 +10,8 @@ export async function getStaticPaths() {
 const { entry, others } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data.date;
+const minutes = Math.max(1, Math.round((entry.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 230));
+const ctaText = entry.data.cta ?? "Partners not bringing in the revenue you hoped? Book a partner activation review and we'll go through your program together, including which partners are worth backing first.";
 const schema = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: entry.data.title, datePublished: d.toISOString().slice(0, 10),
   author: { '@type': 'Person', '@id': 'https://www.scottdanielcooper.io/#scott', name: 'Scott Daniel Cooper' },
@@ -25,12 +27,19 @@ const schema = [{
       <h1>{entry.data.title}</h1>
       <div class="by">
         <img src="/images/scott-contact.jpg" alt="" width="56" height="56" />
-        <span><strong>Scott Daniel Cooper</strong><br /><span class="muted">Founder, Partners Activated</span></span>
+        <span><strong>Scott Daniel Cooper</strong><br /><span class="muted">Founder, Partners Activated · {minutes} min read</span></span>
       </div>
       <div class="body"><Content /></div>
-      <div class="callout end">
-        <p><strong>Partners not bringing in the revenue you hoped?</strong> <a href="/contact">Book a partner activation review</a> and we'll go through your program together, including which partners are worth backing first.</p>
-      </div>
+      <aside class="article-cta" aria-labelledby="article-cta-h">
+        <span class="eyebrow">Partner activation review</span>
+        <h2 id="article-cta-h">Want a second set of eyes on your partner program?</h2>
+        <p>{ctaText}</p>
+        <p class="small">It's a free 30-minute call with me. If we're not the right fit for where you're at, I'll be upfront about it and point you somewhere that is.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact">{site.cta}</a>
+          <a class="btn btn--secondary" href={site.calendly} target="_blank" rel="noopener">Pick a time in my calendar</a>
+        </div>
+      </aside>
     </div>
   </article>
   <section class="section section--tint">
@@ -57,8 +66,21 @@ const schema = [{
   .body :global(h2) { font-size: 1.6rem; margin-top: 1.6em; }
   .body :global(h3) { margin-top: 1.4em; }
   .body :global(blockquote) { margin: 1.5em 0; padding-left: 20px; border-left: 3px solid var(--sun); }
-  .end { margin-top: 48px; }
-  .end p { margin: 0; }
+  .body :global(.box) { border-radius: var(--radius-lg); padding: 24px 28px; margin: 2em 0; font-size: 1rem; line-height: 1.65; }
+  .body :global(.box--ice) { background: var(--ice); }
+  .body :global(.box--sun) { background: var(--sun-tint); border-left: 6px solid var(--sun); }
+  .body :global(.box-label) { font-family: var(--font-head, 'Archivo', sans-serif); font-weight: 800; font-size: 1.1rem; margin: 0 0 .6em; color: var(--midnight); }
+  .body :global(.box ul) { margin: 0; padding-left: 1.2em; }
+  .body :global(.box li + li) { margin-top: .4em; }
+  .body :global(.box > p:last-child) { margin-bottom: 0; }
+  .body :global(.box ul + p) { margin-top: 1em; }
+  .body :global(blockquote.pull) { border: 0; border-top: 4px solid var(--sun); border-bottom: 1px solid var(--silver); padding: 22px 0 18px; margin: 2.2em 0; }
+  .body :global(blockquote.pull p) { font-family: var(--font-head, 'Archivo', sans-serif); font-weight: 800; font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.3; margin: 0; color: var(--midnight); }
+  .article-cta { margin-top: 56px; background: var(--ice); border-radius: var(--radius-lg); padding: clamp(28px, 4vw, 44px); }
+  .article-cta .eyebrow { color: var(--midnight); }
+  .article-cta h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 .5em; }
+  .article-cta p { font-size: 1.08rem; line-height: 1.7; margin: 0 0 .8em; }
+  .article-cta .small { font-size: .95rem; margin: 0; }
   .post { text-decoration: none; display: flex; flex-direction: column; gap: 14px; }
   .post img { border-radius: var(--radius-lg); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
   .post h3 { font-size: 1.15rem; }

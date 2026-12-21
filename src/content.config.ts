@@ -11,6 +11,8 @@ const insights = defineCollection({
     excerpt: z.string(),
     cover: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    // Article-specific lead-in for the closing partner activation review CTA.
+    cta: z.string().optional(),
   }),
 });
 
